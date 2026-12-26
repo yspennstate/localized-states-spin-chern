@@ -2,7 +2,7 @@
 
 Yitzchak Shmalo
 
-[Paper (PDF)](main.pdf)
+[Paper (PDF)](main.pdf) · [doi:10.5281/zenodo.25669057](https://doi.org/10.5281/zenodo.25669057)
 
 ## Abstract
 
