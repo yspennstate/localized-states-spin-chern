@@ -1,0 +1,702 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=.90in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,longtable,array,enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=black,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Complete localisation with a non-zero spin-Chern number},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\trc}{\mathcal T}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\loc}{\Lambda}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\diag}{diag}
+% keep words in superscripts legible in the small symbol table
+\DeclareMathSizes{10}{10}{7.7}{6}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=*,itemsep=2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Complete localisation with a non-zero spin-Chern number}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an ergodic finite-range Hamiltonian on the square lattice with a complete basis of compactly supported eigenfunctions, simple eigenvalues and spin-Chern number one in a gap. Its spin gap is $1/3$. A second model, with four states at each site, has exponentially localised eigenfunctions and spin gap one at the central cut. Almost surely the compressed spin in this model has spectrum $[-1,1]$ simultaneously at every energy strictly inside either band. Pairing two copies gives a fermionic time-reversal invariant example with spin-Chern number two. For this model and the paired one, sufficiently small covariant perturbations with a fixed exponential kernel bound, independent of the levels and preserving time reversal in the paired case, preserve the indices and pure point spectral type. The supremum of the kernels over the unit ball of Borel multipliers then decays exponentially in expectation.
+\end{abstract}
+
+\section{Introduction}\label{s:intro}
+Can a non-zero spin-Chern number at one Fermi energy force delocalised electronic states below it when disorder breaks time reversal? This is problem~(2) of \cite[\S10]{Sh}. We prove that a finite-range Hamiltonian with a basis of compactly supported eigenfunctions can have spin-Chern number one in a spectral gap. The key is to realise a two-band Chern insulator as the spin compressed to a trivial occupied bundle. The spin gap in this example is $1/3$.
+
+A second construction uses four internal states and gives a spin-conserving Fermi projection with spin gap one. It shows where the obstruction to a change of index goes. The electronic states remain localised throughout both bands, while the compressed spin fills its entire allowed interval at every interior cut. A doubled construction preserves fermionic time reversal and gives spin-Chern number two.
+
+\paragraph{Earlier work.}
+Sheng, Weng, Sheng and Haldane \cite{Sheng} used twisted boundary conditions to define spin-Chern numbers. Prodan \cite{Pro} separated the occupied states by the sign of their compressed spin and studied the stability of the resulting indices. Shmalo \cite[Theorems 4.1 and 5.1, Corollary 6.1]{Sh} gave conditions under which these indices stay constant along an energy path. They require control of the spin compression \emph{along the path}. Shmalo also showed that for independent disorder rare regions can put zero in the compressed spin spectrum, even in an example with complete electronic localisation \cite[Theorem 8.1 and \S9]{Sh}. Lemma~\ref{lem:orbit} uses this idea with all finite occupation patterns simultaneously. For comparison, the charge Hall index itself can force delocalisation, as in the Landau bands of Germinet, Klein and Schenker \cite[Theorem 2.1]{GKS}.
+
+Xu, Sheng, Xing, Prodan and Sheng \cite[Fig.~6]{Xu} found extended states numerically in the presence of a Zeeman field. For a horizontal field they also identified a path on which the spin mobility gap closes while the electronic mobility gap stays open. Tyner, Grindall and Pixley \cite[Eq.~(2) and Figs.~9 and 16]{TGP} related odd spin-Chern quantisation to protection against localisation below the Fermi level in a model with Gaussian on-site disorder. The time reversal of their model squares to $+1$. Shulman and Prodan \cite[p.~1, item (c), and Eq.~(1)]{SP} studied an even invariant with time reversal preserved. The examples below concern the implication from the index alone. Their disorder is correlated in the physical site basis.
+
+The model with four states per site combines two observations. Soluyanov and Vanderbilt \cite{SV} constructed Wannier functions for the odd quantum spin Hall phase once the frame need not respect time reversal. Lapierre, Neupert and Trifunovic \cite[Eq.~(2) and supplemental Eqs.~(S29)--(S30)]{LNT} assigned random energies to individual Wannier projectors in a three-dimensional Hopf model. Here we put the occupied and empty Wannier levels in disjoint intervals. The intervening cut then retains a prescribed spin projection. This is compatible with the classification of ultralocalised phases by Lapierre, Trifunovic, Neupert and Brouwer \cite{LTNB}. The charge Chern number is zero, and the time-reversal invariant example has even parity. The extra datum is a fixed spin with a gapped compression at the cut.
+
+\subsection{Conventions}\label{s:con}
+\phantomsection\label{n:space}Write $\HH_N=\ell^2(\Z^2)\otimes\C^N$ with $N$ even, $(\tau_z u)(x)=u(x-z)$ and $X_j u(x)=x_j u(x)$. Unless specified otherwise $|x|$ is Euclidean length. We use $\|\cdot\|$ for the operator norm and $\|\cdot\|_{\rm HS}$ for the Hilbert--Schmidt norm. A covariant family $A$ satisfies $A_{\theta_z\omega}=\tau_z A_\omega\tau_z^*$ for a measure-preserving action $\theta$ on the sample space. Write $\Pr$ and $\E$ for probability and expectation. Its kernel blocks are $A(x,y)$.
+\phantomsection\label{n:trace}For local kernels we use the unnormalised internal trace and set
+\[
+ \trc(A)=\E\,\tr A(0,0),\qquad d_j A=i[X_j,A].
+\]
+\phantomsection\label{n:chern}For a covariant orthogonal projection $Q$ put
+\begin{equation}\label{eq:chern}
+ \loc(Q)^2=\E\sum_{x\in\Z^2}|x|^2\|Q(x,0)\|_{\rm HS}^2,\qquad
+ C(Q)=2\pi i\,\trc\big(Q[d_1 Q,d_2 Q]\big).
+\end{equation}
+We use the second formula when the first quantity is finite. In the ergodic case the index theorem of Bellissard, van Elst and Schulz-Baldes \cite[Theorem 11]{BES} gives integrality. The sign in \eqref{eq:chern} follows \cite[\S2]{Sh}. Using raw position commutators with the same prefactor as in \cite[Eqs.~(7),(11)]{Pro} reverses it.
+
+\phantomsection\label{n:spin}Let $\sigma_1,\sigma_2,\sigma_3$ be the Pauli matrices and $\Sigma=\sigma_3\otimes I_{N/2}$, up to the ordering of internal coordinates. For a projection $F$ define
+\[
+ A(F)=F\Sigma F|_{\Ran F},\qquad
+ F_\pm=\id_{(0,\infty)}(\pm F\Sigma F),\qquad C_\pm(F)=C(F_\pm).
+\]
+Here $\id_J$ is the indicator of $J$. A spin gap $g>0$ means that $\spec A(F)$ misses $(-g,g)$ almost surely. The empty range has empty spectrum. We call $C_+$ the spin-Chern number. At our gapped cuts $C(F)=0$, so $C_+=(C_+-C_-)/2$ by additivity \cite[Lemma 3.1]{Sh}. The trace calculation there uses only stationarity and finite second moments and hence also applies to the joint law in Theorem~\ref{t:stab}.
+
+\phantomsection\label{n:func}Write $F(E)=\id_{(-\infty,E]}(H)$ and let $\mathcal B$ consist of all complex Borel functions on $\R$ bounded in modulus by one. Constants $c,b>0$ in exponential bounds may change from line to line.
+
+\subsection{Results}\label{s:results}
+\phantomsection\label{n:bands}Set $I_-=[-2,-1]$ and $I_+=[1,2]$.
+\begin{theorem}\label{t:compact}
+\phantomsection\label{n:compactresult}There is a bounded self-adjoint ergodic Hamiltonian $H_{\rm f}$ on $\HH_{14}$ with almost-sure spectrum $I_-\cup I_+$ and almost surely simple eigenvalues. Each vector in a complete orthonormal eigenbasis is supported on at most nine sites. For $\|x-y\|_1=|x_1-y_1|+|x_2-y_2|>4$,
+\[
+ H_{\rm f}(x,y)=0,\qquad f(H_{\rm f})(x,y)=0\quad(f\in\mathcal B).
+\]
+The Fermi blocks are continuous in probability and the Fermi projections have uniformly vanishing second-moment tails. At $-1<E<1$ the spin gap is $1/3$, the charge index is zero and the positive spin index is one.
+\end{theorem}
+A particle initially confined to a single cell never travels farther than four lattice steps, although the spin-Chern number is non-zero.
+
+\begin{theorem}\label{t:main}
+There is a bounded self-adjoint ergodic Hamiltonian $H$ on $\HH_4$ with exponentially decaying matrix entries and almost-sure spectrum $I_-\cup I_+$ such that
+\begin{enumerate}
+\item\label{i:loc} almost surely its eigenvalues are simple and its eigenvectors span $\HH_4$. For every sample,
+\[
+ \sup_{f\in\mathcal B}\|f(H)(x,y)\|\le c e^{-b|x-y|}.
+\]
+\item\label{i:cut} $F(E)=0$ for $E<-2$. For $-1<E<1$ the spin gap is one, $C(F(E))=0$ and $C_+(F(E))=1$.
+\item\label{i:cont} The blocks of $F(E)$ are continuous in probability in $E$, $\sup_E\loc(F(E))<\infty$, and
+\[
+ \lim_{R\to\infty}\sup_E\E\sum_{|x|>R}|x|^2
+                  \|F(E)(x,0)\|_{\rm HS}^2=0.
+\]
+\end{enumerate}
+Almost surely no antiunitary squaring to $-I$ commutes with $H$.
+\end{theorem}
+Thus the index at the cut can be odd even when every electron initially confined to one cell remains localised uniformly in time.
+
+\begin{theorem}\label{t:spin}
+For any fixed choice of frames in Lemma~\ref{lem:basis}, the random Hamiltonian~\eqref{eq:H} almost surely satisfies
+\[
+ \spec A(F(E))=[-1,1]\quad\text{for every }E\in(-2,-1)\cup(1,2).
+\]
+\end{theorem}
+At every cut strictly inside either band the compressed spin fills its entire allowed interval.
+
+\begin{theorem}\label{t:stab}
+\phantomsection\label{n:pert}Take $H$ as in \eqref{eq:H} and let $T$ be self-adjoint and covariant for the same action, independent of the entire level family, with $\|T(x,y)\|\le e^{-\nu|x-y|}$ for fixed $\nu>0$. For some $\delta_0>0$ and every real $\delta$ with $|\delta|\le\delta_0$,
+\[
+ H_\delta=H+\delta T,\qquad R_\delta=\id_{(-\infty,0]}(H_\delta)
+\]
+satisfy $\spec H_\delta\cap(-1/2,1/2)=\varnothing$. The projection $R_\delta$ has a uniform spin gap, $C(R_\delta)=0$ and $C_+(R_\delta)=1$. For each fixed such $\delta$, $H_\delta$ almost surely has pure point spectral measures and
+\begin{equation}\label{eq:avg}
+ \E\sup_{f\in\mathcal B}\|f(H_\delta)(x,y)\|\le c e^{-b|x-y|}
+\end{equation}
+with constants uniform in $\delta$ and the law of $T$.
+\end{theorem}
+Small independent perturbations preserve the index and give an exponential localisation estimate after averaging.
+
+\begin{theorem}\label{t:pair}
+\phantomsection\label{n:paired}There is an ergodic Hamiltonian $H^{\rm pair}$ on $\HH_8$ commuting with fermionic time reversal $\Theta$, with $\Theta^2=-I$ and $\Theta\Sigma\Theta^{-1}=-\Sigma$. Its spectrum is almost surely $I_-\cup I_+$, it has a complete eigenbasis with multiplicities exactly two almost surely, and it satisfies the kernel and continuity bounds of Theorem~\ref{t:main}\,\ref{i:loc},\,\ref{i:cont}. In the central gap the spin gap is one and the charge and positive spin indices are $0$ and $2$.
+
+\phantomsection\label{n:paireddelta}Let $T$ on $\HH_8$ be self-adjoint, covariant for the same action, independent of the pair levels and commuting with $\Theta$, with $\|T(x,y)\|\le e^{-\nu|x-y|}$ for fixed $\nu>0$. For all sufficiently small real $\delta$, $H^{\rm pair}_\delta=H^{\rm pair}+\delta T$ has a gap containing $(-1/2,1/2)$, a uniform spin gap at zero and indices $0,2$. For each fixed such $\delta$ it almost surely has a complete eigenbasis with all eigenvalues of multiplicity two, and satisfies \eqref{eq:avg} with $H^{\rm pair}_\delta$ in place of $H_\delta$, uniformly in the coupling and perturbation law.
+\end{theorem}
+Complete localisation with an even spin-Chern number persists under small independent perturbations that preserve fermionic time reversal.
+
+\paragraph{The parity comparison.} Take an exponentially local two-dimensional Hamiltonian with the usual on-site fermionic time reversal reversing $\Sigma$, and a spectrally gapped cut $F$ with spin gap $0<g\le1$. For $I-2F$ the energy gap from zero is one and the spin commutator has norm $2\|(I-F)\Sigma F\|\le2\sqrt{1-g^2}<2$, by squaring $A(F)$. \phantomsection\label{n:upblock}Put $U_{\rm s}=(I+\Sigma)/2$. The spin-up block of $I-2F$ is $I-2U_{\rm s}FU_{\rm s}$ on $\Ran U_{\rm s}$. Thus the projection used by Doll and Schulz-Baldes \cite[\S5.5, Proposition 7]{DS} is $\id_{(1/2,\infty)}(U_{\rm s}FU_{\rm s})$, whereas $F_+=\id_{(1/2,\infty)}(FU_{\rm s}F)$. The polar part of $U_{\rm s}F$ on the latter subspace identifies these projections. Multiply $U_{\rm s}F$ by the inverse square root of $FU_{\rm s}F$ on that subspace and by zero elsewhere. The non-zero spectra of $FU_{\rm s}F$ and $U_{\rm s}FU_{\rm s}$ agree and avoid a neighbourhood of $1/2$ by the spin gap. Thus the partial isometry is local by gapped functional calculus. It commutes modulo compact operators with the position phase $(x_1+ix_2)/|x|$ (set to one at zero). Indeed, truncate its exponentially small tails in norm and use that the phase difference for each fixed displacement vanishes at infinity. The two compressed phases are therefore unitarily equivalent modulo compacts on their ranges, and their Fredholm indices agree. Thus in the ergodic setting the fermionic index is $C_+(F)$ modulo two. For the original Hamiltonian, the result of Bols, Schenker and Shapiro \cite[Definition 2.5, Theorem 4.1 and Remark 4.2]{BSS} requires uniform weak locality for its specified Borel class and finite eigenvalue multiplicities in the mobility interval. If that interval connects this cut to a cut below the spectrum, the fermionic index must be zero.
+
+Section~\ref{s:compact} gives the compact example. Section~\ref{s:basis} constructs the localised basis and proves Theorem~\ref{t:main}. Section~\ref{s:mask} studies the spin spectrum. Section~\ref{s:stability} proves stability using the fractional moments of Aizenman and Molchanov \cite{AM} and the spectral measure estimate of Aizenman, Schenker, Friedrich and Hundertmark \cite{ASFH}. Section~\ref{s:pair} constructs the paired basis and proves stability by deleting whole pairs. Sections~\ref{s:finite} and~\ref{s:open} present finite examples and open problems.
+
+\section{A finite-range example}\label{s:compact}
+\phantomsection\label{n:bloch}Use the Fourier transform $\widehat u(k)=\sum_x e^{-ik\cdot x}u(x)$ with normalised Haar measure on $\T^2=(\R/2\pi\Z)^2$. For a periodic projection with smooth symbol $q$ the two derivations in \eqref{eq:chern} become $-\partial_j$ and
+\begin{equation}\label{eq:bloch}
+ C(Q)=\frac{i}{2\pi}\int_{\T^2}\tr q[\partial_1 q,\partial_2 q]\,d^2k .
+\end{equation}
+The aim is to realise a Chern insulator as the compression of a constant spin to the range of a polynomial frame. The frame can then be completed by polynomials, so all the resulting eigenfunctions have finite support.
+
+\leavevmode\phantomsection\label{n:pauli}We use the following version of the two-band model of Qi, Wu and Zhang \cite[Eq.~(7)]{QWZ}, with a choice of axes and mass. With $\vec{\sigma}=(\sigma_1,\sigma_2,\sigma_3)$ on the orbital space, set
+\begin{equation}\label{eq:d}
+ \begin{split}
+ d(k)&=(\sin k_1,\sin k_2,-1+\cos k_1+\cos k_2),\qquad n=d/|d|,\\
+ h(k)&=d(k)\cdot\vec{\sigma},\qquad
+ p(k)=(I-n(k)\cdot\vec{\sigma})/2 .
+ \end{split}
+\end{equation}
+Indeed $|d|^2=1+2(1-\cos k_1)(1-\cos k_2)\ge1$. Pauli multiplication gives
+$\tr p[\partial_1p,\partial_2p]=-i\,n\cdot(\partial_1 n\times\partial_2 n)/2$.
+Thus \eqref{eq:bloch} is the degree of $n$. The north pole has one preimage, $(0,0)$, and the derivative there in the first two coordinates is the identity. This fixes the sign.
+\begin{proof}[Proof of Theorem~\ref{t:compact}]
+\phantomsection\label{n:invol}Write $h=g_0+g_1+g_2$, where
+\[
+ g_0=-\sigma_3,\qquad
+ g_1=\sin k_1\,\sigma_1+\cos k_1\,\sigma_3,\qquad
+ g_2=\sin k_2\,\sigma_2+\cos k_2\,\sigma_3 .
+\]
+Each $g_j$ is a Hermitian involution by anticommutation of the Pauli matrices. Thus $\Pi_j^\pm=(I\pm g_j)/2$ are complementary orthogonal projections. Stack them in a $12\times2$ matrix and order the spin coordinates as follows.
+\phantomsection\label{n:stack}\begin{equation}\label{eq:stack}
+ V_{\rm f}=\frac{1}{\sqrt3}
+ \begin{pmatrix}\Pi_0^+\\\Pi_1^+\\\Pi_2^+\\\Pi_0^-\\\Pi_1^-\\\Pi_2^-\end{pmatrix},
+ \qquad \Sigma_{\rm f}=\diag(-I_6,I_6,1,-1).
+\end{equation}
+Here $\Sigma_{\rm f}$ is a permutation of the usual spin with seven states of each sign. The unsigned and signed sums give
+\[
+ V_{\rm f}^*V_{\rm f}=\tfrac13\sum_{j=0}^2(\Pi_j^++\Pi_j^-)=I_2,\qquad
+ V_{\rm f}^*\diag(-I_6,I_6)V_{\rm f}
+ =\tfrac13\sum_{j=0}^2(\Pi_j^--\Pi_j^+)=-h/3 .
+\]
+\phantomsection\label{n:completion}Define
+\begin{equation}\label{eq:completion}
+ W_{\rm f}=\begin{pmatrix}I_{12}-V_{\rm f}V_{\rm f}^*&V_{\rm f}\\
+                        V_{\rm f}^*&0\end{pmatrix},
+ \qquad J_{\rm f}=\begin{pmatrix}V_{\rm f}\\0_{2\times2}\end{pmatrix} .
+\end{equation}
+The upper left block is a projection annihilating $V_{\rm f}$. Block multiplication gives $W_{\rm f}^*=W_{\rm f}$ and $W_{\rm f}^2=I_{14}$. Its last two columns form $J_{\rm f}$. The Fourier support of $V_{\rm f}$ has radius one in the sum norm, so that of $W_{\rm f}$ has radius at most two. In particular it lies in a set of thirteen sites. Of these, the four axial sites at distance two are absent. Only a product $\Pi_j^\pm\Pi_j^\pm$ or $\Pi_j^\pm\Pi_j^\mp$ with the same direction $j$ could contribute there, and such a product is a single projection or zero.
+
+\phantomsection\label{n:compactlevels}The same symbol $W_{\rm f}$ denotes the unitary Fourier multiplier on $\HH_{14}$. Let $D_{\rm f}$ be diagonal in the cell and column basis with independent entries, uniform on $I_-$ for the last two columns and on $I_+$ for the first twelve. Set
+\[
+ H_{\rm f}=W_{\rm f}D_{\rm f}W_{\rm f}^*,\qquad
+ F_{\rm f}(E)=\id_{(-\infty,E]}(H_{\rm f}).
+\]
+The translates of the inverse Fourier columns form an orthonormal eigenbasis. Each rank-one summand in $W_{\rm f}f(D_{\rm f})W_{\rm f}^*$ joins only sites in a common ball of radius two. Thus the range is at most four and the block norms are at most one for $f\in\mathcal B$. The shift of the independent cell vectors is ergodic by independence of separated cylinder events. Countably many pair comparisons give simplicity almost surely, excluding fermionic time reversal by Kramers degeneracy. Independent trials on a countable base of open intervals give density of the levels in both supports, hence the asserted spectrum. The probability that any given level changes occupancy between two cuts is at most their separation. Only finitely many columns meet a given cell, which gives continuity in probability of the Fermi blocks. The uniform tail assertion follows from finite range.
+
+\phantomsection\label{n:finiteprojection}In the central gap the projection $P_{\rm f}=J_{\rm f}J_{\rm f}^*$ has a global frame and hence zero Chern number. Its spin in that frame is $-h/3$. Since $|d|$ ranges from one to three, the spin spectrum is exactly $[-1,-1/3]\cup[1/3,1]$. Its positive projection $J_{\rm f}pJ_{\rm f}^*$ defines a line bundle isomorphic via $J_{\rm f}$ to the lower line of $h$. The two lines have the same first Chern number, namely one.
+\end{proof}
+
+The compact columns span the full occupied space. They do not give a compact frame of its positive spin line. This distinction is consistent with the obstruction for compactly supported Wannier functions studied by Read \cite{Read} and the relation between compact bases and strictly local projectors studied by Sathe, Harper and Roy \cite{SHR}. For the Fermi projection itself, Marcelli, Moscolari and Panati \cite{MMP} proved that a well-localised generalised Wannier basis forces the Chern character to vanish, also without periodicity. Here the charge index is zero, and the non-zero index belongs to a spin sector of the occupied space.
+
+
+\section{A basis for both sides of the cut}\label{s:basis}
+
+\phantomsection\label{n:clean}Choose a two-band Hermitian trigonometric polynomial $h(k)$ with one band strictly below zero, one strictly above, and lower projection $p(k)$ of Chern number one. Put
+\[
+ H_{\rm c}(k)=h(k)\oplus\overline{h(-k)},\qquad
+ P(k)=p(k)\oplus\overline{p(-k)} .
+\]
+We also write $P$ for the corresponding lattice projection. The topological Haldane model \cite{Hal} with suitable chirality and energy origin is one possible choice in Bravais lattice coordinates. The corresponding honeycomb hoppings give the spin-conserving Kane--Mele construction \cite{KM}. We allow other hoppings. Momentum inversion preserves orientation in two dimensions and conjugation reverses the sign of the imaginary curvature trace. Thus the two spin Chern numbers are $1,-1$ and $C(P)=0$. Since $[P,\Sigma]=0$, the compressed spin squares to the identity on $\Ran P$.
+
+\begin{lemma}\label{lem:basis}
+\phantomsection\label{n:wann}There are exponentially decaying vectors $w_1,\ldots,w_4$ whose translates $w_{z,a}=\tau_z w_a$ form an orthonormal basis of $\HH_4$. The first two families span $\Ran P$ and the last two span $\Ran(I-P)$.
+\end{lemma}
+\begin{proof}
+The two Bloch bundles have rank two and zero first Chern class, since the sum is trivial and $C(P)=0$. Panati's classification \cite[Proposition 4]{Pan} gives continuous orthonormal frames for both complex bundles. No symmetry is required of them. For the connection with analytic frame approximation see also Monaco, Panati, Pisante and Teufel \cite[Theorem 2.5]{MPPT}.
+
+\phantomsection\label{n:polar}Approximate the occupied frame uniformly in operator norm by a polynomial matrix in the Fourier modes and project its columns by $P(k)$. The resulting $V$ differs from the original frame by at most the approximation error $\varepsilon<1$. Its least singular value is at least $1-\varepsilon$. Hence
+$U=V(V^*V)^{-1/2}$ is an orthonormal periodic frame. A common contour around the negative band gives a holomorphic extension of $P$ to a strip by the Riesz formula and compactness. In the Gram matrix continue $V^*$ by $V(\bar k)^*$. After narrowing the strip, the spectrum of the continued Gram matrix stays off the closed negative real axis, including zero. The holomorphic inverse square root therefore extends $U$ to that strip.
+
+Repeat this argument for $I-P$. Moving the Fourier contours by a smaller fixed distance in the signs of the two position coordinates yields $|w_a(x)|\le c e^{-b|x|}$ for the inverse transforms of all four columns. Multiplication by the four-column unitary sends the scalar Fourier bases with their column labels onto the stated translates. This gives completeness.
+\end{proof}
+
+\subsection{A frame in closed form}\label{s:explicit}
+Return to the choice \eqref{eq:d}.
+\phantomsection\label{n:frame}Let $X=\sigma_1$ on orbitals and $q=I-p$. Since $\overline{h(-k)}=-Xh(k)X$, the negative partner has projection $XqX$. A unitary with the required columns is
+\begin{equation}\label{eq:frame}
+ W(k)=(W_-(k)\ \ W_+(k))=
+ \begin{pmatrix} p&q\\ Xq&-Xp \end{pmatrix}.
+\end{equation}
+Each pair of columns has Gram matrix $p+q=I$, and the mixed Gram matrix vanishes since $pq=qp=0$. The first pair lies in $\Ran P(k)$ and the other in its orthogonal complement. An advantage of this frame is that
+\begin{equation}\label{eq:spinblocks}
+ W_-^*\Sigma W_-=2p-I,\qquad W_+^*\Sigma W_+=I-2p .
+\end{equation}
+
+\subsection{Random levels}\label{s:random}
+\phantomsection\label{n:levels}For any basis of Lemma~\ref{lem:basis}, write $W e_{z,a}=w_{z,a}$ for the unitary from the labelled lattice with standard basis $e_{z,a}$. Denote its first and last two columns by $W_-,W_+$, respectively. Let $D$ be diagonal in the labelled basis with independent entries $\lambda_{z,a}$, uniform on $I_-$ for $a=1,2$ and on $I_+$ for $a=3,4$. Define
+\begin{equation}\label{eq:H}
+ H=WDW^*=\sum_{z\in\Z^2}\sum_{a=1}^4
+       \lambda_{z,a}|w_{z,a}\rangle\langle w_{z,a}|.
+\end{equation}
+The sum converges strongly. The rank-one notation means $|v\rangle\langle v|\,u=v\langle v,u\rangle$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Translation shifts the independent identically distributed four-tuples of levels. The shift is ergodic since cylinder events with disjoint supports are independent and cylinder events approximate measurable events in probability. Equation~\eqref{eq:H} intertwines this shift with translations. Diagonalisation gives bounded self-adjointness and the complete eigenbasis. Pairwise coincidences have probability zero, even after a countable union. Every relative open interval of a countable base of either support contains a level almost surely by independent trials. The spectrum is the closure of these levels. Pure point spectral measures allow points of this closure which are not eigenvalues. A commuting antiunitary squaring to $-I$ would take every eigenvector to an orthogonal eigenvector at the same energy, contradicting simplicity.
+
+For all $f\in\mathcal B$,
+\begin{align}
+ \|f(H)(x,y)\|&\le\sum_{z,a}|w_a(x-z)|\,|w_a(y-z)|\notag\\
+ &\le 4c^2 e^{-b|x-y|/2}\sum_z e^{-b|x-z|/2}.\label{eq:envelope}
+\end{align}
+We used half the exponent for the triangle inequality. Taking $f(t)=t/2$ on the spectrum gives locality of $H$. Squaring the envelope and using $\|B\|_{\rm HS}\le\sqrt{N}\|B\|$ for an internal block proves the uniform second-moment and tail bounds. In the gap exactly the first two columns at every site are selected, so $F(E)=P$. Finally, if $E<E'$, each level has probability at most $E'-E$ of belonging to $(E,E']$. Taking expectations term by term in the nonnegative majorant gives
+\[
+ \E\|(F(E')-F(E))(x,y)\|\le c(E'-E)e^{-b|x-y|}.
+\]
+This implies continuity in probability, including at the band edges.
+\end{proof}
+
+\section{The spin spectrum inside a band}\label{s:mask}
+Fix a band and use only its two column labels. A finite prescription of which levels lie below a cut can be imposed throughout a whole subinterval of that band. This gives one event for the continuum of cuts.
+
+\phantomsection\label{n:mask}Write $\mathcal K=\ell^2(\Z^2)\otimes\C^2$ and $S_\pm=W_\pm^*\Sigma W_\pm$ on $\mathcal K$. A mask $M$ is a diagonal projection on the labelled basis of $\mathcal K$. In the lower band let $M_E^-$ select $\lambda_{z,a}\le E$ for $a=1,2$. In the upper band let $M_E^+$ select the \emph{holes}, $\lambda_{z,a}>E$ for $a=3,4$, after relabelling these columns. Thus
+\[
+ F(E)=W_-M_E^- W_-^*\quad(E\in I_-),\qquad
+ I-F(E)=W_+M_E^+ W_+^*\quad(E\in I_+).
+\]
+\phantomsection\label{n:pad}For $S=S_-$ or $S_+$ use the full-space operator
+\begin{equation}\label{eq:pad}
+ B_S(M)=MSM+2(I-M).
+\end{equation}
+The added value $2$ separates discarded vectors from the physical spin spectrum.
+
+\begin{lemma}\label{lem:orbit}
+Almost surely, simultaneously at every interior energy of either band, the corresponding $B_S(M_E^\pm)$ has spectrum
+\[
+ \bigcup_{M\ {\rm a\ mask}}\spec B_S(M).
+\]
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:window}Fix a finite set of labels, a binary pattern there, and rational $a_0<b_0$ strictly inside the band. In the lower band, require the selected levels to be below $a_0$ and the others above $b_0$. For the upper band require the levels of selected holes to be above $b_0$ and all others below $a_0$. The probability is positive. Use infinitely many translates with disjoint label sets. Independence gives success almost surely, and we can intersect these events over the countably many choices. Every interior energy belongs to such an open subinterval. Hence every finite pattern occurs at every interior cut on this one event.
+
+Now fix a sample in the event, an energy and an arbitrary mask $M$. Choosing translations which agree with $M$ on increasing boxes gives coordinatewise convergence, hence strong convergence of the translated masks by approximation by finite vectors. Formula~\eqref{eq:pad} then converges strongly as well. Since $S$ commutes with translations, these operators are unitarily equivalent to the original one. If $t\in\R$ has distance $\eta>0$ from the original spectrum, the bound $\|(B-t)v\|\ge\eta\|v\|$ passes to the limit for every $v$. Self-adjointness excludes $t$ from the limit spectrum. This proves inclusion of every pattern spectrum, and the original mask itself gives the reverse inclusion. This is the translate argument of Davies \cite[Theorem 1]{Dav}, here applied to a compression.
+\end{proof}
+
+\begin{lemma}\label{lem:holes}
+For every projection $F$ and every $-1<t<1$,
+\[
+ t\in\spec A(I-F)\quad\Longleftrightarrow\quad -t\in\spec A(F).
+\]
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:off}In the occupied and empty splitting write $\Sigma=\left(\begin{smallmatrix}A&B\\B^*&D' \end{smallmatrix}\right)$, where $A=A(F)$ and $D'=A(I-F)$. Then $AB=-BD'$ and $B^*B=I-(D')^2$. For unit approximate eigenvectors $v_j$ of $D'$ at $t$ we have
+$\|Bv_j\|^2\to 1-t^2>0$ and $(A+t)Bv_j=-B(D'-t)v_j\to0$. Normalise and interchange the two spaces for the converse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:spin}]
+\phantomsection\label{n:column}Take the mask retaining just the first column in every cell. Write $v(k)=(v_\uparrow(k),v_\downarrow(k))$ for this unit column of $W_-$ or $W_+$. On the retained space the compression is multiplication by
+\begin{equation}\label{eq:expect}
+ a_v(k)=\|v_\uparrow(k)\|^2-\|v_\downarrow(k)\|^2 .
+\end{equation}
+Each component is a continuous section of a complex line bundle of non-zero Chern number. For the lower pair the two numbers are $1,-1$, and for the upper pair they are $-1,1$ by additivity with the complementary lines. A nowhere vanishing section would trivialise its line by normalisation. Consequently each component vanishes somewhere. At a zero of the first component $a_v=-1$, and at a zero of the second $a_v=1$. Connectedness and continuity give the full interval as the range, and every nonempty open set of the torus has positive measure, so this is also the essential range. For \eqref{eq:frame} the multipliers are simply $-n_3$ and $n_3$ by \eqref{eq:spinblocks}.
+
+Lemma~\ref{lem:orbit} puts $[-1,1]$ in the spectrum for every interior cut, after discarding the padding. For the upper band apply Lemma~\ref{lem:holes} on $(-1,1)$ and then closedness at the endpoints. The norm of any spin compression is at most one.
+\end{proof}
+
+\paragraph{An index argument for zero.}
+The endpoint indices and the mask description alone force zero into the spectrum. For either band, if zero were absent at one interior cut from the corresponding padded spectrum, Lemma~\ref{lem:orbit} would give a single open interval about zero missed by \emph{every} mask, including the two constant masks. Shrink its radius below one. In the upper band Lemma~\ref{lem:holes} transfers this gap to the occupied compression. In either case we obtain a uniform spin gap for $F(E)$ on the closed band. On this connected interval the level action is ergodic. On each finite ball bounded block convergence in probability gives convergence in mean square, and the uniform tails in Theorem~\ref{t:main} control the rest of the weighted sum. Thus $d_j F(E)$ is continuous in $L^2$ for the norm $\trc(B^*B)^{1/2}$ and \cite[Lemma 3.3 and Theorem 4.1(b)]{Sh} gives constancy of $C_+(F(E))$. Almost surely no level equals an endpoint. At the ends of the lower band the projections are $0,P$, and at the ends of the upper band they are $P,I$. The positive spin indices of $0,P,I$ are $0,1,0$, since the positive spin projection of $I$ is constant. On either band this contradicts constancy.
+
+\paragraph{What this says about mobility.}
+On neither closed band can the following conditions hold locally around every energy: absence almost surely of a zero eigenvalue on the occupied space, and locally uniform bounds and vanishing second-moment tails as in Theorem~\ref{t:main}\,\ref{i:cont} for both spin sign projections. A finite cover would make both bounds and tails uniform, so \cite[Theorem 5.1]{Sh} would give constancy on each closed band, contrary to its endpoint indices. See also \cite[Corollary 6.1]{Sh} for a path starting below the spectrum. Spectral inclusion by itself gives neither a zero eigenvector nor divergence of a localisation length at a specified energy.
+
+\section{Stability}\label{s:stability}
+We prove Theorem~\ref{t:stab} in two steps. For the indices only stationarity of the joint law matters. Independence enters when we integrate a single level with the other entries fixed.
+
+\subsection{The two gaps and the indices}\label{s:gaps}
+\phantomsection\label{n:schur}The Schur bound gives $\|\delta T\|\le r=|\delta|K_\nu$, where $K_\nu=\sum_{x\in\Z^2}e^{-\nu|x|}$. Choose $\delta_0$ so that $r\le1/4$. The spectrum of $H_\delta$ lies within distance $r$ of $I_-\cup I_+$. A fixed contour around the enlarged negative interval separates it from the enlarged positive interval. The resolvent identity on this contour gives $\|R_\delta-P\|\le c|\delta|$ and norm continuity along the whole path.
+
+\phantomsection\label{n:compressed}Put $A_\delta=R_\delta\Sigma R_\delta$ on the full space. The zero block on the moving orthogonal complement makes it useful to square first. Since $[P,\Sigma]=0$,
+\begin{equation}\label{eq:square}
+ \begin{split}
+ A_\delta^2&=R_\delta-R_\delta\Sigma(I-R_\delta)\Sigma R_\delta,\\
+ \|(I-R_\delta)\Sigma R_\delta\|&\le 2\|R_\delta-P\|.
+ \end{split}
+\end{equation}
+For the inequality insert $R_\delta-P$ on the right and use $\Sigma P=P\Sigma P$ in the remaining term. By reducing $\delta_0$ we have $A_\delta^2\ge R_\delta/2$. A second fixed contour encloses $[1/\sqrt2,1]$ and excludes zero and the negative spectrum. It defines the norm-continuous positive projection $(R_\delta)_+$.
+
+\phantomsection\label{n:weight}We next give the uniform kernel estimates for both contours. In the exponential conjugation argument of Combes and Thomas \cite{CT}, let $Y$ have kernel bounded by $c e^{-b|x-y|}$ and be self-adjoint. For a fixed $y$ put $\rho(x)=\min(|x-y|,M_0)$. The difference $e^{u\rho}Ye^{-u\rho}-Y$ has norm at most
+\[
+ c\sum_{z\in\Z^2} e^{-b|z|}\big(e^{u|z|}-1\big).
+\]
+The row and column sums give the same bound since $\rho$ is $1$-Lipschitz. For $0<u<b/2$ the sum tends to zero with $u$ by summable domination. Choose it below half the contour distance to the spectrum. A Neumann series bounds the conjugated resolvent by twice the reciprocal distance, independently of $M_0$. Taking the $(x,y)$ block and letting $M_0\to\infty$ gives exponential decay. Apply this first to $H_\delta$, then to $A_\delta$, whose exponential bound follows by convolution from that of $R_\delta$. Contour integration gives uniform exponential decay of both projections.
+
+For either projection the Chern trace is continuous in $\delta$. Indeed, expanding its diagonal block gives a double sum dominated by a constant times
+\[
+ \sum_{x,y}(1+|x|+|y|)^2e^{-b(|x|+|x-y|+|y|)}<\infty .
+\]
+Norm continuity gives convergence of each block and this bound allows passage through the sums and expectation.
+
+The action need not be ergodic. For instance an independent global coin can select one of two constant potentials. Take the joint law of the levels and the kernel of $T$ on the countable product of their compact coordinate bounds. It is a stationary law on a compact metric space. By Varadarajan \cite[Theorem 4.4]{Var}, this law is a mixture of ergodic laws for the lattice shifts. Almost every component gives full measure to the same closed set of self-adjoint kernels satisfying the decay bound. On each such component all preceding estimates hold along the entire path. The index theorem \cite[Theorem 11 and proof]{BES} makes each of the two continuous Chern traces integer valued on that component. At $\delta=0$ the projections are the same deterministic $P$ and $P_+$ on every component. The two traces are therefore identically $0$ and $1$, respectively. Integrating over components gives the claimed values for the joint law. No independence on individual components is needed.
+
+\phantomsection\label{n:deriv}Alternatively, constancy follows directly from the trace. Write $\dot Q$ for the derivative in $\delta$. For either projection $Q$ the contour formulas give norm derivatives with uniform exponential bounds, since differentiation inserts the derivative of the operator between two resolvents. The same summable majorants justify differentiating the trace. Stationarity gives cyclicity by shifting the summation origin, and $\trc(d_j B)=0$ gives integration by parts. Using $d_1d_2=d_2d_1$ and moving both spatial derivatives off $\dot Q$ in the differentiated terms yields
+\[
+ \frac{d}{d\delta} C(Q)=6\pi i\,\trc(\dot Q[d_1 Q,d_2 Q]).
+\]
+Differentiating $Q^2=Q$ shows that $\dot Q,d_1Q,d_2Q$ are off diagonal in the splitting by $Q$. The commutator is block diagonal, so cyclicity makes this trace zero.
+
+\subsection{Scalar fractional moments}\label{s:frac}
+\phantomsection\label{n:labels}Set $J=W^*TW$ and $L_\delta=W^*H_\delta W=D+\delta J$. Label the four orbitals by distinct $b_a\in\{0,1\}^2$ and identify $(z,a)$ with $i=2z+b_a\in\Z^2$. Distances in the new lattice differ from twice the cell distances by at most $\sqrt2$. Convolving the three kernel bounds and retaining half the least exponent for the endpoint distance gives
+\begin{equation}\label{eq:hop}
+ |J_{ij}|\le c_1 e^{-b_1|i-j|}
+\end{equation}
+with deterministic $c_1,b_1>0$. Write $e_i$ for the relabelled basis vector. In this subsection $\E_T$ averages over the levels with $T$ fixed. Each diagonal entry is a translate of a uniform variable on a unit interval. The translates, including the term $\delta J_{ii}$, stay in a common compact set.
+
+\phantomsection\label{n:green}For finite $\Omega\subset\Z^2$ let $G^\Omega(\zeta)=(L_\delta^\Omega-\zeta)^{-1}$ be the resolvent of the principal restriction. Fix $0<s<1$ and $0<m<sb_1$. We claim that for all sufficiently small $|\delta|$,
+\begin{equation}\label{eq:fmb}
+ \E_T|G^\Omega_{ij}(\zeta)|^s\le c_s e^{-m|i-j|},
+ \qquad c_s=\frac{2^s}{1-s},
+\end{equation}
+for every finite set, every $i,j\in\Omega$ and every fixed complex $\zeta$, including real energies.
+
+First take $\Im\zeta\ne0$. Conditional on all levels except $\lambda_i$, the Schur complement gives $G^\Omega_{ii}=(\lambda_i-\alpha)^{-1}$ with $\alpha$ independent of $\lambda_i$. The integral of $|v-\alpha|^{-s}$ over a unit interval is largest for a real pole at its midpoint, where it equals $c_s$. This proves the diagonal estimate. For $i\ne j$ the block inverse gives
+\[
+ G^\Omega_{ij}=-G^\Omega_{ii}\,\delta
+        \sum_{k\in\Omega\setminus\{i\}} J_{ik}G^{\Omega\setminus\{i\}}_{kj}.
+\]
+The deleted resolvent is independent of $\lambda_i$ with $T$ fixed. Subadditivity of the $s$-power and the same conditional integral yield
+\[
+ \E_T |G^\Omega_{ij}|^s
+ \le c_s|\delta|^s\!\!\sum_{k\in\Omega\setminus\{i\}}\!
+           |J_{ik}|^s\,\E_T |G^{\Omega\setminus\{i\}}_{kj}|^s .
+\]
+Reduce $\delta_0$ so that
+\[
+ c_s\delta_0^s c_1^s\sum_{z\ne0}e^{-(sb_1-m)|z|}<1.
+\]
+Inserting \eqref{eq:fmb} for the smaller set and using $|i-j|\le |i-k|+|k-j|$ proves the induction starting with a singleton. At each fixed real energy the finite determinant is a polynomial in the levels with leading monomial $\prod_{i\in\Omega}\lambda_i$. It vanishes on a Lebesgue null set. For fixed $T$ the finite vector of levels has a product density. Taking $\zeta=E+i\eta$ with $\eta\downarrow0$ and applying Fatou's lemma proves \eqref{eq:fmb} at this fixed real $E$. The null set may depend on the energy.
+
+\phantomsection\label{n:measure}This is the small-hopping argument of Aizenman and Molchanov \cite{AM}. To pass to spectral measures we use \cite[Appendix A, Theorem A.1, (A.3)--(A.4)]{ASFH}. The weighted sum above verifies tempered hopping in their (3.4). The diagonal entries have uniformly bounded positive moments of order below one and, conditional on all other entries, densities bounded by one. These assertions remain true under the joint law by conditioning first on $T$ and the other levels and then taking conditional expectations. Averaging \eqref{eq:fmb} supplies the finite-volume hypothesis under this law on $[-3,3]$, which contains the spectrum. Thus the complex measure
+$\mu_{ij}(U)=\langle e_i,\id_U(L_\delta)e_j\rangle$ satisfies
+\[
+ \E\sup_{f\in\mathcal B}|\langle e_i,f(L_\delta)e_j\rangle|
+ =\E|\mu_{ij}|([-3,3])\le c e^{-b|i-j|}.
+\]
+For uniformity, suppose there were no common exponential bound over the admissible laws and couplings. For each $n\ge1$ choose a law, a coupling and an entry whose expectation exceeds $2^{2n} e^{-|i-j|/n}$. Mix these laws with weights $2^{-n}$, $n\ge1$. The same hypotheses hold for this mixture, whose exponential estimate contradicts the selected entries for large $n$.
+
+Regularity on the compact interval gives the same supremum over the continuous unit ball, hence over a countable dense subset. For a finite block one may also take a countable dense set of pairs of unit vectors to test the norm. Thus the suprema are measurable. Conjugating by $W$, summing the finitely many internal entries and convolving the exponentially decaying kernels gives \eqref{eq:avg}.
+
+For each initial site and internal basis vector, \eqref{eq:avg} makes the sum over target sites of the suprema finite almost surely. Intersect these events for the countable basis. Every basis vector's time orbit then has uniformly small tails and is precompact by finite-dimensional truncation. For clarity, a non-zero continuous spectral component would also have a precompact orbit. Its scalar autocorrelation has vanishing time-averaged squared modulus, since in the double integral against its atomless spectral measure the averaged exponential tends to zero off the diagonal and is bounded by one. The same holds for finitely many time translates. One can therefore choose successive times with all earlier inner products smaller in modulus than half the squared norm, contradicting precompactness. This proves pure point spectral type and completes Theorem~\ref{t:stab}.
+
+\subsection{Why the independence assumption matters}\label{s:dep}
+\begin{proposition}\label{prop:dep}
+For some $\nu>0$ a single covariant self-adjoint $T$ satisfying the kernel bound of Theorem~\ref{t:stab}, dependent on the levels, violates \eqref{eq:avg} at a sequence of positive couplings tending to zero.
+\end{proposition}
+\begin{proof}
+\phantomsection\label{n:dimer}Choose independent global integers $n,\ell\ge1$ with probabilities $2^{-n}$ and $6/(\pi^2\ell^2)$, independently of the levels. Set $\delta_n=2^{-n}$ and $\epsilon_n=c_0\delta_n$ for small $0<c_0<1$. Conditional on $\ell$, choose a common origin uniformly modulo $2\ell$, independently of $n$ and the levels, and divide each horizontal row into blocks of length $2\ell$ from this origin. Pair each site in the first half to the site $\ell$ steps to its right. Translating the origin together with the levels gives stationarity.
+
+Use only column one. On a pair with levels $v,w$ satisfying $|v-w|<\epsilon_n$, let the correction $\delta_n W^*TW$ change both levels to their mean and add real symmetric hopping $\epsilon_n e^{-\ell}$ between them. Set all other corrections to zero. After division by $\delta_n$ the diagonal entries are bounded by $c_0/2$ and the hopping by $c_0 e^{-\ell}$. Convolution with $W,W^*$ gives a bound $c c_0e^{-\nu|x-y|}$ with fixed $c,\nu>0$. Choose $c_0$ so that $c c_0\le1$.
+
+At coupling $\delta_n$, on the component with that $n$, a corrected dimer has two distinct eigenvalues with symmetric and antisymmetric eigenvectors. Its off-diagonal spectral measure has masses $1/2$ and $-1/2$, hence variation one. At separation $\ell$ to the right the matching probability conditional on this length is $1/2$. Two independent uniforms on the same unit interval are within $\epsilon_n$ with probability $2\epsilon_n-\epsilon_n^2$. Thus the expected scalar supremum for the two labelled sites is bounded below by
+\[
+ 2^{-n}\frac{3}{\pi^2\ell^2}(2\epsilon_n-\epsilon_n^2).
+\]
+For fixed $n$ this contradicts exponential decay in $\ell$, which \eqref{eq:avg} would imply by conjugation back with $W^*,W$.
+\end{proof}
+
+\section{Fermionic time reversal}\label{s:pair}
+A non-zero $\Z_2$ obstruction prevents a continuous symmetric Bloch frame in two dimensions. A symmetric frame exists when that obstruction vanishes, by Fiorenza, Monaco and Panati \cite[Theorem 2]{FMP}. For the doubled projection the parity is even. The following direct construction produces the pairs without passing through a symmetric frame theorem.
+
+\begin{proof}[Construction in Theorem~\ref{t:pair}]
+\phantomsection\label{n:theta}On one copy put $\Theta_1=(i\sigma_2\otimes I_2)K$, with $K$ complex conjugation in the site basis. It commutes with translations and preserves $P$ and $I-P$ by the partner formula for $H_{\rm c}$. On two copies set $\Theta=\Theta_1\oplus\Theta_1$ and use the direct sum spin. For each of the four columns at every site put
+\begin{equation}\label{eq:pair}
+ u_{z,a}=2^{-1/2}(w_{z,a},iw_{z,a}),\qquad
+ \Theta u_{z,a}=2^{-1/2}(\Theta_1 w_{z,a},-i\Theta_1 w_{z,a}).
+\end{equation}
+The two copy vectors $(1,i)/\sqrt2$ and $(1,-i)/\sqrt2$ are orthogonal. Within each copy line the vectors are orthonormal and complete by Lemma~\ref{lem:basis} and antiunitarity. For $a=1,2$ they span the two copies of $\Ran P$ together, and $a=3,4$ give its doubled complement. Thus there are eight exponentially localised columns per cell.
+
+\phantomsection\label{n:pairlevels}Let $\xi_{z,a}$ be independent with the respective laws of $\lambda_{z,a}$. Define
+\begin{equation}\label{eq:Hpair}
+ H^{\rm pair}=\sum_{z\in\Z^2}\sum_{a=1}^4 \xi_{z,a}
+ \left(|u_{z,a}\rangle\langle u_{z,a}|+
+       |\Theta u_{z,a}\rangle\langle\Theta u_{z,a}|\right).
+\end{equation}
+Since $\Theta^2=-I$, each summand commutes with $\Theta$. Distinct pairs have distinct levels almost surely and their levels are dense in the indicated intervals. The central projection is $P\oplus P$, of Bloch rank four and infinite lattice rank. Its positive spin part has index $1+1=2$. Translation of the independent four-tuples gives ergodicity. Estimate \eqref{eq:envelope} now sums eight columns and the interval probability bound applies to each pair. Neither estimate needs independence within a pair.
+\end{proof}
+
+\subsection{Stability under perturbations preserving time reversal}\label{s:pairstab}
+\begin{proof}[Proof of the stability assertion in Theorem~\ref{t:pair}]
+Apply Section~\ref{s:gaps} with $P\oplus P$ in place of $P$. The two initial indices are now $0$ and $2$, and the initial projection still commutes with spin. This proves the assertions about gaps and indices.
+
+For localisation one must retain both partners at each random level. The scalar conditional density hypothesis of \cite[Theorem A.1]{ASFH} would fail if one conditioned on the level of the other partner. For related matrix-valued fractional moments and eigenfunction correlators see Elgart, Shamis and Sodin \cite[Theorems 1.1 and 4.2]{ESS}. We give the argument for our exponentially decaying hopping with arbitrary independent perturbation.
+
+\phantomsection\label{n:pairblocks}Freeze $T$ and pass to the basis \eqref{eq:pair}. Relabel the four pairs per cell by $i=2z+b_a$ as in Section~\ref{s:frac}. Denote the resulting operator by $L^{\rm p}$. Its independent random blocks are $\xi_i I_2$ on the diagonal, to which we add the fixed matrix $\delta J^{\rm p}$ of the perturbation. As in \eqref{eq:hop}, $\|J^{\rm p}_{ij}\|\le c_1 e^{-b_1|i-j|}$. Write $\pi_i$ for restriction to pair $i$. In this proof $\Omega$ consists of whole pairs and $G^\Omega$ denotes the block resolvent of the restriction of $L^{\rm p}$.
+
+\paragraph{Deleting a pair.}
+\phantomsection\label{n:selfdual}For $\Im\zeta>0$, time reversal sends the resolvent to its adjoint. On a single pair it acts by complex conjugation followed by $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Consequently if the diagonal resolvent block has entries $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$, then
+\[
+ \begin{pmatrix}\bar d&-\bar c\\-\bar b&\bar a\end{pmatrix}
+ =\begin{pmatrix}\bar a&\bar c\\\bar b&\bar d\end{pmatrix}.
+\]
+Thus the block is scalar. The Schur complement gives
+\begin{equation}\label{eq:pairpole}
+ G^\Omega_{ii}(\zeta)=(\xi_i-\alpha_i(\zeta))^{-1} I_2,\qquad
+ \Im\alpha_i(\zeta)\ge\Im\zeta .
+\end{equation}
+Indeed, subtracting $\xi_i I_2$ from the inverse block leaves the fixed diagonal part minus $\zeta I_2$ and minus the hopping row times the deleted resolvent times its adjoint column. This is independent of $\xi_i$ and has imaginary part at most $-(\Im\zeta)I_2$. This calculation holds also on the infinite lattice.
+
+For finite $\Omega$, integration over $\xi_i$ costs at most $c_s$ as in \eqref{eq:fmb}. For $j\ne i$ the block identity is
+\[
+ G^\Omega_{ij}=-G^\Omega_{ii}\delta
+   \sum_{k\in\Omega\setminus\{i\}}J^{\rm p}_{ik}
+                    G^{\Omega\setminus\{i\}}_{kj}.
+\]
+Submultiplicativity of the block norm and the same weighted row contraction give
+$\E_T\|G^\Omega_{ij}\|^s\le c_s e^{-m|i-j|}$ by induction. The determinant at fixed real energy has top monomial $\prod_{i\in\Omega}\xi_i^2$, so Fatou's lemma again gives the real-energy bound. It applies also to every deletion.
+
+\paragraph{Averaging the local measure.}
+\phantomsection\label{n:pairmeasure}Let $\mu_i$ be the trace of the diagonal spectral measure at $i$ in the current volume, of total mass two. Write $\E_i$ for integration in $\xi_i$ only. From \eqref{eq:pairpole}, for $\zeta=E+i\eta$ with $\eta>0$,
+\[
+ \E_i\Im\tr G^\Omega_{ii}(\zeta)
+ \le 2\int_\R \frac{\Im\alpha_i(\zeta)}
+                     {|v-\alpha_i(\zeta)|^2}\,dv=2\pi .
+\]
+Integration against a nonnegative continuous compactly supported function of $E$, division by $\pi$ and passage to the Poisson limit give
+\begin{equation}\label{eq:specavg}
+ \E_i\mu_i(dE)\le 2\,dE .
+\end{equation}
+The Poisson convolutions are bounded by the supremum of the test function and the measures have fixed finite mass. The inequality extends to nonnegative Borel tests by regularity. In particular the point spectrum of the deletion, a countable set fixed under this conditioning, has zero $\mu_i$-mass almost surely.
+
+\paragraph{From fractional moments to correlations.}
+\phantomsection\label{n:pairamp}Work first in a finite volume. For distinct eigenvalues $E$ let $P^{[E]}$ be the full corresponding eigenspace projection and set
+\[
+ a_i(E)=\mu_i(\{E\}),\qquad b_{ji}(E)=\|\pi_j P^{[E]}\pi_i^*\|.
+\]
+For $j\ne i$ put
+\[
+ K^{(i)}_j(E)=-\delta\sum_{k\ne i}G^{\Omega\setminus\{i\}}_{jk}(E)J^{\rm p}_{ki},
+\]
+with the sum over retained pairs, and set this matrix to zero on the deleted spectrum. Outside that spectrum the eigenvector equation gives
+$\pi_jP^{[E]}=K^{(i)}_j(E)\pi_iP^{[E]}$. At deleted eigenvalues $a_i=0$ almost surely by \eqref{eq:specavg}. Hence, simultaneously over the finite spectrum,
+\[
+ b_{ji}\le a_i\|K^{(i)}_j\|,\qquad
+ b_{ji}\le\sqrt{a_i a_j}.
+\]
+The second bound follows by factoring through $P^{[E]}$ and using Hilbert--Schmidt norms. Raise the two bounds to powers $s/(2-s)$ and $2(1-s)/(2-s)$ and multiply. H\"older's inequality and $\sum_E a_j(E)=2$ give
+\begin{equation}\label{eq:pairholder}
+ \sum_E b_{ji}(E)\le
+ 2^{(1-s)/(2-s)}
+ \left(\int_{[-3,3]}\|K^{(i)}_j(E)\|^s\,d\mu_i(E)\right)^{1/(2-s)} .
+\end{equation}
+All finite spectra lie in this interval by the norm bound. The integrand is independent of $\xi_i$. Applying \eqref{eq:specavg} first and then the deleted fractional moments bounds the expectation of the integral by
+\[
+ 12 c_s |\delta|^s c_1^s \sum_{k\ne i} e^{-m|j-k|}e^{-sb_1|k-i|}
+ \le c e^{-m|j-i|},
+\]
+since $m<sb_1$. Jensen's inequality gives exponential decay in expectation of the sum in \eqref{eq:pairholder}, which dominates the block supremum over $\mathcal B$. For $j=i$ use the bound one for this supremum.
+
+\paragraph{Infinite volume.}
+Exhaust the lattice by finite sets of pairs. The restrictions extended by zero converge strongly and are uniformly bounded. Polynomial approximation therefore gives strong convergence on every continuous test on $[-3,3]$. The supremum over a countable dense family of continuous unit-ball tests agrees with the Borel supremum by the measure argument in Section~\ref{s:frac}. Taking the lower limit for this supremum and applying Fatou proves the same estimate in infinite volume. Convolution with the paired basis and averaging over $T$ give \eqref{eq:avg} for the perturbed pair Hamiltonian. The time-orbit proof of Section~\ref{s:frac} gives pure point spectral type.
+
+Finally \eqref{eq:specavg} also holds in infinite volume. To make the exceptional event measurable, sum the diagonal spectral measures of the deletion over a countable basis with positive summable weights. Its atoms are precisely the deleted eigenvalues. The mass of a singleton is jointly measurable in the sample and the energy by shrinking open intervals, so one can integrate the indicator of this atom set against $\mu_i$ before conditioning. For almost every sample, simultaneously for every $i$, any eigenvalue with non-zero weight at $i$ lies outside the point spectrum of the deletion at $i$. Restriction to this pair is injective on that eigenspace, since a non-zero eigenvector vanishing there would survive deletion. Every eigenvalue is visible at some pair, so its multiplicity is at most two. Time reversal forces multiplicity two.
+\end{proof}
+
+
+\clearpage
+\section{Finite examples}\label{s:finite}
+\phantomsection\label{n:torus}All computations use the periodic square of side $L$ with momenta $2\pi(j_1,j_2)/L$, $0\le j_1,j_2<L$. We sample \eqref{eq:frame} and take a discrete inverse Fourier transform to obtain $W_L$. The random matrix is $H_L=W_LD_LW_L^*$ with the levels of \eqref{eq:H}. The plots illustrate the constructions. None is used in a proof.
+
+\subsection{The clean model and its random levels}\label{s:plots}
+\phantomsection\label{n:mass}For comparison let $d_{m_*}$ be \eqref{eq:d} with $-1$ replaced by $m_*$. For $m_*=-3$ its third coordinate is negative throughout. Figures~\ref{fig:bands} and~\ref{fig:chern} show the bands and the effect of the momentum mesh. The first Chern estimate integrates
+\[
+ \frac{\cos k_1+\cos k_2+m_*\cos k_1\cos k_2}{4\pi |d_{m_*}|^3}
+\]
+by the periodic rectangular rule. The second uses central differences in \eqref{eq:bloch} with mesh $2\pi/L$. The two estimates use the same projection but approximate its derivatives differently.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/bands.pdf}
+\caption{\small The energies $\pm|d|$ on the $160\times160$ momentum grid along $\Gamma=(0,0)$, $\mathrm X=(\pi,0)$, $\mathrm M=(\pi,\pi)$ and back to $\Gamma$. The shaded strip is the open clean gap.}\label{fig:bands}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/chern.pdf}
+\caption{\small Two approximations to the lower spin-up index. The dashed lines give the degrees for $m_*=-1$ and $m_*=-3$. The central differences have appreciable error on coarse grids.}\label{fig:chern}\end{figure}
+
+\clearpage
+The first column in \eqref{eq:frame} is localised even though the spin-up part alone cannot give a normalised global frame for the lower spin-up band. Figure~\ref{fig:wannier} resolves the two orbital amplitudes in that part. 
+
+\phantomsection\label{n:spacing}Figure~\ref{fig:spacing} shows a statistic that can be computed exactly for the unperturbed levels. If $N_b=2L^2$ is the lower band size, an internal gap $\Delta$ between consecutive ordered levels satisfies
+$\Pr(N_b\Delta>t)=(1-t/N_b)^{N_b}$ for $0\le t\le N_b$. Indeed, subtracting $t/N_b$ from every level above the designated gap scales the ordered simplex volume by that factor. Two successive gaps have constant conditional density along a segment of fixed sum, by the same simplex description. The smaller divided by the larger therefore has density $2/(1+t)^2$ on $(0,1)$.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/wannier.pdf}
+\caption{\small Maximum absolute value of each spin-up orbital of $w_1$ on periodic square shells $\|x\|_\infty=r$, $1\le r\le36$, at $L=128$. The vertical scale is logarithmic.}\label{fig:wannier}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/spacing.pdf}
+\caption{\small Lower-band spacings and adjacent gap ratios in 32 independent samples at $L=32$. Curves show the limiting spacing density $e^{-t}$ and the exact ratio density. The first histogram includes the full sample in its normalisation and displays only $0\le t\le5$.}\label{fig:spacing}\end{figure}
+
+\clearpage
+\subsection{Perturbation and spin}\label{s:response}
+\phantomsection\label{n:numeric}Take the same on-site spin flip $T_L=\sigma_1\otimes I_2$ in each cell. For Figures~\ref{fig:resolvent} and~\ref{fig:correlator} diagonalise $D_L+\delta W_L^* T_L W_L$ with eigenpairs $(e_j',v_j)$, and take the source $o$ in column one at the origin. Average over all four target labels and sites at each periodic Manhattan distance and over 16 samples per strength. The couplings in this section are illustrative and are not compared with the sufficient smallness bound of Section~\ref{s:frac}.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/resolvent.pdf}
+\caption{\small Mean square root of the absolute resolvent entry at $\zeta=-1.5+0.02i$ in the labelled basis on a torus of side $12$. The source cell at distance zero includes all four target labels.}\label{fig:resolvent}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/correlator.pdf}
+\caption{\small The mean of $\sum_j |v_j(i)|\,|v_j(o)|$ on the same samples. For the simple spectra here this sum is the total variation of the finite spectral measure between $o$ and $i$.}\label{fig:correlator}\end{figure}
+
+\clearpage
+\phantomsection\label{n:marker}Let $Q_L$ be the positive spin projection at energy zero for $H_L+\delta T_L$. Define a periodic difference and a finite trace by
+\begin{equation}\label{eq:marker}
+ \begin{split}
+ (\nabla_j^L Q_L)(x,y)&=\frac{iL}{2\pi}\sin\!\left(\frac{2\pi(x_j-y_j)}{L}\right)Q_L(x,y),\\
+ C_L&=\frac{2\pi i}{L^2}\tr\big(Q_L[\nabla_1^L Q_L,\nabla_2^L Q_L]\big).
+ \end{split}
+\end{equation}
+The sine factor is obtained by replacing the Bloch derivative by a central difference. At $\delta=0$ the disordered levels disappear from $Q_L$ and the two minus signs from the Fourier convention cancel in the commutator. This gives exactly the second discretisation in Figure~\ref{fig:chern}. At finite $L$ the estimate need not be an integer. Figure~\ref{fig:size} shows $C_L$, and Figure~\ref{fig:mixing} follows one sample as the spin mixing increases.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/size.pdf}
+\caption{\small The finite trace $C_L$ for three spin-flip strengths, with one common draw at each size. The horizontal line marks the infinite-volume unperturbed value.}\label{fig:size}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/mixing.pdf}
+\caption{\small One fixed $L=8$ sample as spin mixing increases. The right panel shows the least absolute eigenvalues of the Hamiltonian and of the spin restricted to the occupied space. Small finite distances cannot establish an infinite-volume gap.}\label{fig:mixing}\end{figure}
+
+\clearpage
+\phantomsection\label{n:lower}Finally we return to $\delta=0$ and restrict $W_{-,L}^*\Sigma W_{-,L}$ to selected labels, where $W_{-,L}$ consists of the lower two column families of $W_L$. In Figure~\ref{fig:masks} the same levels determine all 40 masks. Figure~\ref{fig:pattern} imposes one pattern everywhere. It isolates the scalar multiplier used in the proof of Theorem~\ref{t:spin}. The proof needs that pattern on arbitrarily large finite sets. Its occurrence on an entire large torus under random sampling would be very unlikely.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/masks.pdf}
+\caption{\small Eigenvalues of the occupied compression at $L=16$ as the lower band fills. No zeros from the discarded columns are plotted. The red line marks zero. At $E=-1$ only the two spin values $\pm1$ remain.}\label{fig:masks}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/pattern.pdf}
+\caption{\small Select only column one in each cell. The left panel shows empirical distribution functions of $-n_3(k)$ on two meshes. The right panel gives the largest spacing between consecutive sorted values over five meshes.}\label{fig:pattern}\end{figure}
+
+\clearpage
+\section{Open problems}\label{s:open}
+\begin{enumerate}
+\item \emph{What happens for a prescribed Kane--Mele hopping with a time-reversal-breaking term and independent scalar site disorder?} Can an odd spin index in an energy gap coexist with complete localisation below that gap for this hopping? Conjugating a scalar site potential by our Wannier unitary generally produces correlated matrix entries, so the independent diagonal averaging of Section~\ref{s:frac} does not apply to that model.
+\item \emph{Does direct truncation of \eqref{eq:H} preserve localisation?} \phantomsection\label{n:trunc}Put $H^{(r)}(x,y)=\id_{\{|x-y|\le r\}}H(x,y)$. For all sufficiently large $r$ the two gaps persist by norm control. Does \eqref{eq:avg} hold with $H^{(r)}$ in place of $H_\delta$? After conjugation by $W$ the truncation error depends on the levels, so deleting one label need no longer remove its randomness.
+\item \emph{Where does the spin mobility condition fail?}
+For the frame \eqref{eq:frame}, determine the cuts with a zero eigenvalue on the occupied space, those with an infinite second moment for a sign projection, and those without locally uniform second-moment tails. These sets may overlap. The pattern argument detects spectral support but does not control the sign projections.
+\item \emph{What dependence on the pair energies is compatible with localisation?} For instance, does \eqref{eq:avg} hold for sufficiently long direct range truncations of \eqref{eq:Hpair}? The averaging step of Section~\ref{s:frac} does not cover this: deleting a whole pair removes its common variable from the remaining diagonal, but need not remove it from the truncation error.
+\item \emph{How much spin spectrum lies near zero?}
+For a fixed interior cut, what is the small-$t$ asymptotic of the trace per cell of the spectral projection of $A(F(E))$ on $[-t,t]$, extended by zero on the unoccupied space? The pattern proof gives spectral support, but it does not give a sharp estimate of the weight carried by rare regions. The weight is positive for every $t>0$ by Theorem~\ref{t:spin}, since a projection of zero trace per cell would annihilate every cell almost surely by covariance. As $t$ decreases to zero the weight tends to that of the zero eigenspace.
+\end{enumerate}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{AM} M. Aizenman and S. Molchanov, \emph{Localization at large disorder and at extreme energies: an elementary derivation}. Commun. Math. Phys. \textbf{157} (1993), 245--278. \doi{10.1007/BF02099760}.
+\bibitem{ASFH} M. Aizenman, J.~H. Schenker, R.~M. Friedrich and D. Hundertmark, \emph{Finite-volume fractional-moment criteria for Anderson localization}. Commun. Math. Phys. \textbf{224} (2001), 219--253. \doi{10.1007/s002200100441}, \arx{math-ph/9910022}.
+\bibitem{BES} J. Bellissard, A. van Elst and H. Schulz-Baldes, \emph{The noncommutative geometry of the quantum Hall effect}. J. Math. Phys. \textbf{35} (1994), 5373--5451. \doi{10.1063/1.530758}, \arx{cond-mat/9411052}.
+\bibitem{BSS} A. Bols, J. Schenker and J. Shapiro, \emph{Fredholm homotopies for strongly-disordered 2D insulators}. Commun. Math. Phys. \textbf{397} (2023), 1163--1190. \doi{10.1007/s00220-022-04511-w}, \arx{2110.07068}.
+\bibitem{CT} J.~M. Combes and L. Thomas, \emph{Asymptotic behaviour of eigenfunctions for multiparticle Schr\"odinger operators}. Commun. Math. Phys. \textbf{34} (1973), 251--270. \doi{10.1007/BF01646473}.
+\bibitem{Dav} E.~B. Davies, \emph{Spectral theory of pseudo-ergodic operators}. Commun. Math. Phys. \textbf{216} (2001), 687--704. \doi{10.1007/s002200000352}, \arx{math/0008136}.
+\bibitem{DS} N. Doll and H. Schulz-Baldes, \emph{Approximate symmetries and conservation laws in topological insulators and associated $\Z$-invariants}. Ann. Physics \textbf{419} (2020), 168238. \doi{10.1016/j.aop.2020.168238}, \arx{2004.13093}.
+\bibitem{ESS} A. Elgart, M. Shamis and S. Sodin, \emph{Localisation for non-monotone Schr\"odinger operators}. J. Eur. Math. Soc. \textbf{16} (2014), 909--924. \doi{10.4171/JEMS/451}, \arx{1201.2211}.
+\bibitem{FMP} D. Fiorenza, D. Monaco and G. Panati, \emph{$\Z_2$ invariants of topological insulators as geometric obstructions}. Commun. Math. Phys. \textbf{343} (2016), 1115--1157. \doi{10.1007/s00220-015-2552-0}, \arx{1408.1030}.
+\bibitem{GKS} F. Germinet, A. Klein and J. Schenker, \emph{Dynamical delocalization in random Landau Hamiltonians}. Ann. of Math. \textbf{166} (2007), 215--244. \doi{10.4007/annals.2007.166.215}, \arx{math-ph/0412070}.
+\bibitem{Hal} F.~D.~M. Haldane, \emph{Model for a quantum Hall effect without Landau levels: condensed-matter realization of the ``parity anomaly''}. Phys. Rev. Lett. \textbf{61} (1988), 2015--2018. \doi{10.1103/PhysRevLett.61.2015}.
+\bibitem{KM} C.~L. Kane and E.~J. Mele, \emph{Quantum spin Hall effect in graphene}. Phys. Rev. Lett. \textbf{95} (2005), 226801. \doi{10.1103/PhysRevLett.95.226801}.
+\bibitem{LNT} B. Lapierre, T. Neupert and L. Trifunovic, \emph{Topologically localized insulators}. Phys. Rev. Lett. \textbf{129} (2022), 256401. \doi{10.1103/PhysRevLett.129.256401}, \arx{2110.14651}.
+\bibitem{LTNB} B. Lapierre, L. Trifunovic, T. Neupert and P.~W. Brouwer, \emph{Topology of ultralocalized insulators and superconductors}. Phys. Rev. Lett. \textbf{136} (2026), 066601. \doi{10.1103/37kd-thwq}.
+\bibitem{MMP} G. Marcelli, M. Moscolari and G. Panati, \emph{Localization of generalized Wannier bases implies Chern triviality in non-periodic insulators}. Ann. Henri Poincar\'e \textbf{24} (2023), 895--930. \doi{10.1007/s00023-022-01232-7}, \arx{2012.14407}.
+\bibitem{MPPT} D. Monaco, G. Panati, A. Pisante and S. Teufel, \emph{Optimal decay of Wannier functions in Chern and quantum Hall insulators}. Commun. Math. Phys. \textbf{359} (2018), 61--100. \doi{10.1007/s00220-017-3067-7}, \arx{1612.09552}.
+\bibitem{Pan} G. Panati, \emph{Triviality of Bloch and Bloch--Dirac bundles}. Ann. Henri Poincar\'e \textbf{8} (2007), 995--1011. \arx{math-ph/0601034}.
+\bibitem{Pro} E. Prodan, \emph{Robustness of the spin-Chern number}. Phys. Rev. B \textbf{80} (2009), 125327. \doi{10.1103/PhysRevB.80.125327}, \arx{0904.1894}.
+\bibitem{QWZ} X.-L. Qi, Y.-S. Wu and S.-C. Zhang, \emph{Topological quantization of the spin Hall effect in two-dimensional paramagnetic semiconductors}. Phys. Rev. B \textbf{74} (2006), 085308. \doi{10.1103/PhysRevB.74.085308}, \arx{cond-mat/0505308}.
+\bibitem{Read} N. Read, \emph{Compactly-supported Wannier functions and algebraic $K$-theory}. Phys. Rev. B \textbf{95} (2017), 115309. \doi{10.1103/PhysRevB.95.115309}, \arx{1608.04696}.
+\bibitem{SHR} P. Sathe, F. Harper and R. Roy, \emph{Compactly supported Wannier functions and strictly local projectors}. J. Phys. A \textbf{54} (2021), 335302. \doi{10.1088/1751-8121/ac1167}, \arx{2008.05528}.
+\bibitem{Sheng} D.~N. Sheng, Z.~Y. Weng, L. Sheng and F.~D.~M. Haldane, \emph{Quantum spin-Hall effect and topologically invariant Chern numbers}. Phys. Rev. Lett. \textbf{97} (2006), 036808. \doi{10.1103/PhysRevLett.97.036808}.
+\bibitem{Sh} Y. Shmalo, \emph{Spin-Chern numbers in a mobility gap}. Zenodo (2026). \doi{10.5281/zenodo.25640630}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}. Software repository (2026). \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MB} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research} (2026). \doi{10.5281/zenodo.24156239}. \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain}. Software repository (2026). \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{SP} H. Shulman and E. Prodan, \emph{Robust extended states in a topological bulk model with even spin-Chern invariant}. \arx{1011.5456} (2010).
+\bibitem{SV} A.~A. Soluyanov and D. Vanderbilt, \emph{Wannier representation of $\Z_2$ topological insulators}. Phys. Rev. B \textbf{83} (2011), 035108. \doi{10.1103/PhysRevB.83.035108}, \arx{1009.1415}.
+\bibitem{TGP} A.~C. Tyner, C. Grindall and J.~H. Pixley, \emph{Decoupling the electronic gap from the spin Chern number in spin-resolved topological insulators}. Phys. Rev. B \textbf{110} (2024), 214211. \doi{10.1103/PhysRevB.110.214211}.
+\bibitem{Var} V.~S. Varadarajan, \emph{Groups of automorphisms of Borel spaces}. Trans. Amer. Math. Soc. \textbf{109} (1963), 191--220. \doi{10.1090/S0002-9947-1963-0159923-5}.
+\bibitem{Xu} Z. Xu, L. Sheng, D.~Y. Xing, E. Prodan and D.~N. Sheng, \emph{Topologically protected extended states in disordered quantum spin-Hall systems without time-reversal symmetry}. Phys. Rev. B \textbf{85} (2012), 075115. \doi{10.1103/PhysRevB.85.075115}, \arx{1108.2929}.
+\end{thebibliography}
+\begingroup\section*{Acknowledgments and funding}
+\sloppy Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par\fussy
+
+This research was carried out within the Math Brain program~\cite{MB,MathBrainRepo}, which is developed with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}.
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI agents and open problems. The author chose the source of the problem, open questions connected to the work of E.~Prodan, and directed the work. Sessions of Claude (Anthropic, Claude Sonnet 5.6) and of OpenAI Codex (GPT-6.3) derived the results: Claude wrote the initial argument, supplied the finite-range construction and proposed the strategy for the stability of Kramers pairs, and Codex supplied the fixed-cut mask argument, the paired vectors, the dimer example, the averaging and interpolation argument for stability, the programs and the figures. Each system refereed work that it had not derived. The mathematical results have not been formally verified.
+
+The question is stated in \cite{Sh}. The construction uses the spin projections of Prodan \cite{Pro}, the Wannier representation of Soluyanov and Vanderbilt \cite{SV} and the random Wannier energies of Lapierre, Neupert and Trifunovic \cite{LNT}. The stability proof uses the index theorem of Bellissard, van Elst and Schulz-Baldes \cite{BES}, the method of Aizenman and Molchanov \cite{AM} and the fractional-moment theorem of Aizenman, Schenker, Friedrich and Hundertmark \cite{ASFH}. The author takes full responsibility for the mathematical claims, the citations and any remaining errors.
+
+\section*{Code and data availability}
+The programs that produce the figures, with their data, are at
+\par\noindent\url{https://github.com/yspennstate/localized-states-spin-chern}.
+\par\noindent The computations use Python 3.13.2, NumPy 2.2.3 and Matplotlib 3.10.1. No proof relies on numerical computation.
+
+The \href{https://github.com/yspennstate/math-brain-public}{Math Brain repository}, the \href{https://github.com/yspennstate/brain-framework-public}{Brain Framework repository} and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas} describe the research system.
+
+\clearpage
+\endgroup\section*{Notation}
+\begingroup\small
+\renewcommand{\arraystretch}{1.40}
+\setlength{\tabcolsep}{6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.46\linewidth}rr@{}}
+\hline
+Symbol & Meaning & Section & Definition\\\hline\endhead
+\hline\endfoot
+\(\HH_N,N,\Z^2,\C^N\) & Lattice space, internal dimension, sites and internal space & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:space]{p.~\pageref*{n:space}}}\\
+\(x,y,z,\tau_z,X_j\) & Sites, shift and position operators & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:space]{p.~\pageref*{n:space}}}\\
+\(|x|,\|\cdot\|,\|\cdot\|_{\rm HS}\) & Length, operator and Hilbert--Schmidt norms & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:space]{p.~\pageref*{n:space}}}\\
+\(\omega,\theta_z,\Pr,\E\) & Sample, action, probability and expectation & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:space]{p.~\pageref*{n:space}}}\\
+\(A_\omega,A(x,y)\) & Covariant operator and kernel block & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:space]{p.~\pageref*{n:space}}}\\
+\(\tr,\trc,d_j,[\,\cdot,\cdot\,]\) & Trace, trace per cell, derivation and commutator & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:trace]{p.~\pageref*{n:trace}}}\\
+\(Q,\loc(Q),C(Q)\) & Projection, localisation length and Chern number & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:chern]{p.~\pageref*{n:chern}}}\\
+\(\sigma_j,\sigma_1,\Sigma,I,I_N\) & Pauli matrices, spin and identities & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:spin]{p.~\pageref*{n:spin}}}\\
+\(F,\Ran F,A(F)\) & Projection, range and spin on that range & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:spin]{p.~\pageref*{n:spin}}}\\
+\(\id_J,\spec,g\) & Indicator, spectrum and spin gap & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:spin]{p.~\pageref*{n:spin}}}\\
+\(F_\pm,C_\pm(F)\) & Spin sign projections and their indices & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:spin]{p.~\pageref*{n:spin}}}\\
+\(F(E),E,H\) & Fermi projection, energy and Hamiltonian & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:func]{p.~\pageref*{n:func}}}\\
+\(\mathcal B,f,c,b\) & Borel unit ball, multiplier and decay constants & \mbox{\hyperref[s:con]{\S\ref*{s:con}}} & \mbox{\hyperref[n:func]{p.~\pageref*{n:func}}}\\
+\(I_-,I_+\) & Lower and upper level intervals & \mbox{\hyperref[s:results]{\S\ref*{s:results}}} & \mbox{\hyperref[n:bands]{p.~\pageref*{n:bands}}}\\
+\(H_{\rm f},\|\cdot\|_1\) & Finite-range model and sum norm & \mbox{\hyperref[s:results]{\S\ref*{s:results}}} & \mbox{\hyperref[n:compactresult]{p.~\pageref*{n:compactresult}}}\\
+\(T,\nu,\delta,\delta_0\) & Perturbation, decay rate, coupling and threshold & \mbox{\hyperref[s:results]{\S\ref*{s:results}}} & \mbox{\hyperref[n:pert]{p.~\pageref*{n:pert}}}\\
+\(H_\delta,R_\delta\) & Perturbed Hamiltonian and zero cut & \mbox{\hyperref[s:results]{\S\ref*{s:results}}} & \mbox{\hyperref[n:pert]{p.~\pageref*{n:pert}}}\\
+\(H^{\rm pair},\Theta\) & Paired Hamiltonian and time reversal & \mbox{\hyperref[s:results]{\S\ref*{s:results}}} & \mbox{\hyperref[n:paired]{p.~\pageref*{n:paired}}}\\
+\(H^{\rm pair}_\delta\) & Perturbed paired Hamiltonian & \mbox{\hyperref[s:results]{\S\ref*{s:results}}} & \mbox{\hyperref[n:paireddelta]{p.~\pageref*{n:paireddelta}}}\\
+\(U_{\rm s}\) & Spin-up projection for the parity comparison & \mbox{\hyperref[s:results]{\S\ref*{s:results}}} & \mbox{\hyperref[n:upblock]{p.~\pageref*{n:upblock}}}\\
+\(\widehat u,k,\T^2,\partial_j\) & Fourier transform, momentum, torus and momentum derivative & \mbox{\hyperref[s:compact]{\S\ref*{s:compact}}} & \mbox{\hyperref[n:bloch]{p.~\pageref*{n:bloch}}}\\
+\(d,n,\vec{\sigma},\diag\) & Pauli coefficients, their unit vector, the orbital Pauli triple and block diagonal matrices & \mbox{\hyperref[s:compact]{\S\ref*{s:compact}}} & \mbox{\hyperref[n:pauli]{p.~\pageref*{n:pauli}}}\\
+\(g_j,\Pi_j^\pm\) & Polynomial involutions and their two spectral projections & \mbox{\hyperref[s:compact]{\S\ref*{s:compact}}} & \mbox{\hyperref[n:invol]{p.~\pageref*{n:invol}}}\\
+\(V_{\rm f},\Sigma_{\rm f}\) & Stacked isometry and reordered spin & \mbox{\hyperref[s:compact]{\S\ref*{s:compact}}} & \mbox{\hyperref[n:stack]{p.~\pageref*{n:stack}}}\\
+\(W_{\rm f},J_{\rm f}\) & Polynomial unitary and last two columns & \mbox{\hyperref[s:compact]{\S\ref*{s:compact}}} & \mbox{\hyperref[n:completion]{p.~\pageref*{n:completion}}}\\
+\(D_{\rm f},H_{\rm f},F_{\rm f}(E)\) & Diagonal levels, compact model and Fermi family & \mbox{\hyperref[s:compact]{\S\ref*{s:compact}}} & \mbox{\hyperref[n:compactlevels]{p.~\pageref*{n:compactlevels}}}\\
+\(P_{\rm f}\) & Central projection in the finite-range model & \mbox{\hyperref[s:compact]{\S\ref*{s:compact}}} & \mbox{\hyperref[n:finiteprojection]{p.~\pageref*{n:finiteprojection}}}\\
+\(h,p,H_{\rm c},P\) & Two bands, lower projection, clean spin model and negative projection & \mbox{\hyperref[s:basis]{\S\ref*{s:basis}}} & \mbox{\hyperref[n:clean]{p.~\pageref*{n:clean}}}\\
+\(w_a,w_{z,a}\) & Wannier columns and translates & \mbox{\hyperref[s:basis]{\S\ref*{s:basis}}} & \mbox{\hyperref[n:wann]{p.~\pageref*{n:wann}}}\\
+\(V,U,\varepsilon\) & Projected approximation, polar frame and approximation error & \mbox{\hyperref[s:basis]{\S\ref*{s:basis}}} & \mbox{\hyperref[n:polar]{p.~\pageref*{n:polar}}}\\
+\(X,q\) & Orbital flip and upper projection & \mbox{\hyperref[s:explicit]{\S\ref*{s:explicit}}} & \mbox{\hyperref[n:frame]{p.~\pageref*{n:frame}}}\\
+\(W(k),W_\pm(k)\) & Bloch unitary and the two band frames & \mbox{\hyperref[s:explicit]{\S\ref*{s:explicit}}} & \mbox{\hyperref[n:frame]{p.~\pageref*{n:frame}}}\\
+\(W,W_\pm,e_{z,a}\) & Lattice unitary, its band isometries and labelled basis & \mbox{\hyperref[s:random]{\S\ref*{s:random}}} & \mbox{\hyperref[n:levels]{p.~\pageref*{n:levels}}}\\
+\(D,\lambda_{z,a},a\) & Level matrix, independent energies and column label & \mbox{\hyperref[s:random]{\S\ref*{s:random}}} & \mbox{\hyperref[n:levels]{p.~\pageref*{n:levels}}}\\
+\(H,|v\rangle\langle v|\) & Random sum and rank-one operator & \mbox{\hyperref[s:random]{\S\ref*{s:random}}} & \mbox{\hyperref[n:levels]{p.~\pageref*{n:levels}}}\\
+\(\mathcal K,S_\pm\) & Two-column space and spin in each band & \mbox{\hyperref[s:mask]{\S\ref*{s:mask}}} & \mbox{\hyperref[n:mask]{p.~\pageref*{n:mask}}}\\
+\(M,M_E^-,M_E^+\) & Mask, lower occupations and upper holes & \mbox{\hyperref[s:mask]{\S\ref*{s:mask}}} & \mbox{\hyperref[n:mask]{p.~\pageref*{n:mask}}}\\
+\(S,B_S(M)\) & Band spin and padded compression & \mbox{\hyperref[s:mask]{\S\ref*{s:mask}}} & \mbox{\hyperref[n:pad]{p.~\pageref*{n:pad}}}\\
+\(a_0,b_0\) & Rational subinterval endpoints & \mbox{\hyperref[s:mask]{\S\ref*{s:mask}}} & \mbox{\hyperref[n:window]{p.~\pageref*{n:window}}}\\
+\(A,B,D',t,v_j\) & Spin blocks, spectral value and approximate eigenvectors & \mbox{\hyperref[s:mask]{\S\ref*{s:mask}}} & \mbox{\hyperref[n:off]{p.~\pageref*{n:off}}}\\
+\(v,v_\uparrow,v_\downarrow,a_v\) & Bloch column, its spin components and spin expectation & \mbox{\hyperref[s:mask]{\S\ref*{s:mask}}} & \mbox{\hyperref[n:column]{p.~\pageref*{n:column}}}\\
+\(K_\nu,r\) & Schur sum and norm bound & \mbox{\hyperref[s:gaps]{\S\ref*{s:gaps}}} & \mbox{\hyperref[n:schur]{p.~\pageref*{n:schur}}}\\
+\(A_\delta,(R_\delta)_+\) & Full-space perturbed compression and positive spin projection & \mbox{\hyperref[s:gaps]{\S\ref*{s:gaps}}} & \mbox{\hyperref[n:compressed]{p.~\pageref*{n:compressed}}}\\
+\(Y,\rho,M_0,u\) & Local operator, truncated distance, cutoff and weight exponent & \mbox{\hyperref[s:gaps]{\S\ref*{s:gaps}}} & \mbox{\hyperref[n:weight]{p.~\pageref*{n:weight}}}\\
+\(\dot Q\) & Derivative in the perturbation strength & \mbox{\hyperref[s:gaps]{\S\ref*{s:gaps}}} & \mbox{\hyperref[n:deriv]{p.~\pageref*{n:deriv}}}\\
+\(J,L_\delta\) & Perturbation and Hamiltonian in the labelled basis & \mbox{\hyperref[s:frac]{\S\ref*{s:frac}}} & \mbox{\hyperref[n:labels]{p.~\pageref*{n:labels}}}\\
+\(b_a,i,j,k,e_i\) & Offsets, scalar lattice labels and basis vector & \mbox{\hyperref[s:frac]{\S\ref*{s:frac}}} & \mbox{\hyperref[n:labels]{p.~\pageref*{n:labels}}}\\
+\(c_1,b_1,\E_T\) & Hopping constants and average at fixed perturbation & \mbox{\hyperref[s:frac]{\S\ref*{s:frac}}} & \mbox{\hyperref[n:labels]{p.~\pageref*{n:labels}}}\\
+\(\Omega,L_\delta^\Omega,G^\Omega,\zeta\) & Finite set, restriction, resolvent and spectral parameter & \mbox{\hyperref[s:frac]{\S\ref*{s:frac}}} & \mbox{\hyperref[n:green]{p.~\pageref*{n:green}}}\\
+\(s,m,c_s,\alpha\) & Fractional power, decay, integral bound and conditional pole & \mbox{\hyperref[s:frac]{\S\ref*{s:frac}}} & \mbox{\hyperref[n:green]{p.~\pageref*{n:green}}}\\
+\(\mu_{ij},|\mu_{ij}|\) & Spectral measure and total variation & \mbox{\hyperref[s:frac]{\S\ref*{s:frac}}} & \mbox{\hyperref[n:measure]{p.~\pageref*{n:measure}}}\\
+\(n,\ell,\delta_n,\epsilon_n,c_0\) & Dimer component, length, coupling, resonance width and scale & \mbox{\hyperref[s:dep]{\S\ref*{s:dep}}} & \mbox{\hyperref[n:dimer]{p.~\pageref*{n:dimer}}}\\
+\(\Theta_1,K,\Theta\) & One-copy time reversal, conjugation and doubled symmetry & \mbox{\hyperref[s:pair]{\S\ref*{s:pair}}} & \mbox{\hyperref[n:theta]{p.~\pageref*{n:theta}}}\\
+\(u_{z,a},\Theta u_{z,a}\) & Kramers pair of columns & \mbox{\hyperref[s:pair]{\S\ref*{s:pair}}} & \mbox{\hyperref[n:theta]{p.~\pageref*{n:theta}}}\\
+\(\xi_{z,a},H^{\rm pair}\) & Pair levels and eight-column sum & \mbox{\hyperref[s:pair]{\S\ref*{s:pair}}} & \mbox{\hyperref[n:pairlevels]{p.~\pageref*{n:pairlevels}}}\\
+\(L^{\rm p},J^{\rm p},\xi_i\) & Pair-basis operator, perturbation and pair level & \mbox{\hyperref[s:pairstab]{\S\ref*{s:pairstab}}} & \mbox{\hyperref[n:pairblocks]{p.~\pageref*{n:pairblocks}}}\\
+\(\pi_i,\Omega,G^\Omega\) & Pair restriction, finite pair set and block resolvent & \mbox{\hyperref[s:pairstab]{\S\ref*{s:pairstab}}} & \mbox{\hyperref[n:pairblocks]{p.~\pageref*{n:pairblocks}}}\\
+\(\alpha_i,\zeta,E,\eta\) & Conditional pole, parameter, real part and imaginary part & \mbox{\hyperref[s:pairstab]{\S\ref*{s:pairstab}}} & \mbox{\hyperref[n:selfdual]{p.~\pageref*{n:selfdual}}}\\
+\(\mu_i,\E_i\) & Local trace measure and single-pair average & \mbox{\hyperref[s:pairstab]{\S\ref*{s:pairstab}}} & \mbox{\hyperref[n:pairmeasure]{p.~\pageref*{n:pairmeasure}}}\\
+\(P^{[E]},a_i(E),b_{ji}(E)\) & Eigenspace projection, local mass and off-diagonal block norm & \mbox{\hyperref[s:pairstab]{\S\ref*{s:pairstab}}} & \mbox{\hyperref[n:pairamp]{p.~\pageref*{n:pairamp}}}\\
+\(K_j^{(i)}(E)\) & Deleted resolvent times the negative hopping column & \mbox{\hyperref[s:pairstab]{\S\ref*{s:pairstab}}} & \mbox{\hyperref[n:pairamp]{p.~\pageref*{n:pairamp}}}\\
+\(L,W_L,D_L,H_L\) & Torus side, unitary, levels and Hamiltonian & \mbox{\hyperref[s:finite]{\S\ref*{s:finite}}} & \mbox{\hyperref[n:torus]{p.~\pageref*{n:torus}}}\\
+\(m_*,d_{m_*},\Gamma,\mathrm X,\mathrm M\) & Mass, coefficients and symmetry points & \mbox{\hyperref[s:plots]{\S\ref*{s:plots}}} & \mbox{\hyperref[n:mass]{p.~\pageref*{n:mass}}}\\
+\(N_b,\Delta\) & Lower band size and consecutive spacing & \mbox{\hyperref[s:plots]{\S\ref*{s:plots}}} & \mbox{\hyperref[n:spacing]{p.~\pageref*{n:spacing}}}\\
+\(T_L,e_j',v_j,o\) & Spin flip, finite eigenpairs and source label & \mbox{\hyperref[s:response]{\S\ref*{s:response}}} & \mbox{\hyperref[n:numeric]{p.~\pageref*{n:numeric}}}\\
+\(Q_L,\nabla_j^L,C_L\) & Positive spin projection, periodic difference and finite trace & \mbox{\hyperref[s:response]{\S\ref*{s:response}}} & \mbox{\hyperref[n:marker]{p.~\pageref*{n:marker}}}\\
+\(W_{-,L}\) & Lower columns on the torus & \mbox{\hyperref[s:response]{\S\ref*{s:response}}} & \mbox{\hyperref[n:lower]{p.~\pageref*{n:lower}}}\\
+\(H^{(r)},r\) & Direct truncation and cutoff radius & \mbox{\hyperref[s:open]{\S\ref*{s:open}}} & \mbox{\hyperref[n:trunc]{p.~\pageref*{n:trunc}}}\\
+\end{longtable}
+\endgroup
+\end{document}

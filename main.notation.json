@@ -1,0 +1,621 @@
+{
+  "labels": {
+    "n:bands": [
+      "1.2",
+      "3",
+      "section*.7"
+    ],
+    "n:bloch": [
+      "2",
+      "4",
+      "section*.14"
+    ],
+    "n:chern": [
+      "1.1",
+      "2",
+      "section*.4"
+    ],
+    "n:clean": [
+      "3",
+      "6",
+      "section*.21"
+    ],
+    "n:column": [
+      "4",
+      "8",
+      "section*.30"
+    ],
+    "n:compactlevels": [
+      "2",
+      "5",
+      "section*.19"
+    ],
+    "n:compactresult": [
+      "1",
+      "3",
+      "section*.8"
+    ],
+    "n:completion": [
+      "2",
+      "5",
+      "section*.18"
+    ],
+    "n:compressed": [
+      "5.1",
+      "9",
+      "section*.34"
+    ],
+    "n:deriv": [
+      "5.1",
+      "10",
+      "section*.36"
+    ],
+    "n:dimer": [
+      "5.3",
+      "12",
+      "section*.40"
+    ],
+    "n:finiteprojection": [
+      "2",
+      "6",
+      "section*.20"
+    ],
+    "n:frame": [
+      "3.1",
+      "7",
+      "section*.24"
+    ],
+    "n:func": [
+      "1.1",
+      "2",
+      "section*.6"
+    ],
+    "n:green": [
+      "5.2",
+      "11",
+      "section*.38"
+    ],
+    "n:invol": [
+      "2",
+      "5",
+      "section*.16"
+    ],
+    "n:labels": [
+      "5.2",
+      "10",
+      "section*.37"
+    ],
+    "n:levels": [
+      "3.2",
+      "7",
+      "section*.25"
+    ],
+    "n:lower": [
+      "7.2",
+      "20",
+      "section*.56"
+    ],
+    "n:marker": [
+      "7.2",
+      "19",
+      "section*.55"
+    ],
+    "n:mask": [
+      "4",
+      "8",
+      "section*.26"
+    ],
+    "n:mass": [
+      "7.1",
+      "16",
+      "section*.52"
+    ],
+    "n:measure": [
+      "5.2",
+      "11",
+      "section*.39"
+    ],
+    "n:numeric": [
+      "7.2",
+      "18",
+      "section*.54"
+    ],
+    "n:off": [
+      "4",
+      "8",
+      "section*.29"
+    ],
+    "n:pad": [
+      "4",
+      "8",
+      "section*.27"
+    ],
+    "n:pairamp": [
+      "6.1",
+      "14",
+      "section*.49"
+    ],
+    "n:pairblocks": [
+      "6.1",
+      "13",
+      "section*.43"
+    ],
+    "n:paired": [
+      "5",
+      "4",
+      "section*.10"
+    ],
+    "n:paireddelta": [
+      "5",
+      "4",
+      "section*.11"
+    ],
+    "n:pairlevels": [
+      "6",
+      "13",
+      "section*.42"
+    ],
+    "n:pairmeasure": [
+      "6.1",
+      "14",
+      "section*.47"
+    ],
+    "n:pauli": [
+      "2",
+      "5",
+      "section*.15"
+    ],
+    "n:pert": [
+      "4",
+      "3",
+      "section*.9"
+    ],
+    "n:polar": [
+      "3",
+      "6",
+      "section*.23"
+    ],
+    "n:schur": [
+      "5.1",
+      "9",
+      "section*.33"
+    ],
+    "n:selfdual": [
+      "6.1",
+      "13",
+      "section*.45"
+    ],
+    "n:space": [
+      "1.1",
+      "2",
+      "section*.2"
+    ],
+    "n:spacing": [
+      "7.1",
+      "17",
+      "section*.53"
+    ],
+    "n:spin": [
+      "1.1",
+      "2",
+      "section*.5"
+    ],
+    "n:stack": [
+      "2",
+      "5",
+      "section*.17"
+    ],
+    "n:theta": [
+      "6",
+      "12",
+      "section*.41"
+    ],
+    "n:torus": [
+      "7",
+      "16",
+      "section*.51"
+    ],
+    "n:trace": [
+      "1.1",
+      "2",
+      "section*.3"
+    ],
+    "n:trunc": [
+      "{{\\textup {(ii)}}}",
+      "21",
+      "section*.57"
+    ],
+    "n:upblock": [
+      "1.2",
+      "4",
+      "section*.13"
+    ],
+    "n:wann": [
+      "6",
+      "6",
+      "section*.22"
+    ],
+    "n:weight": [
+      "5.1",
+      "10",
+      "section*.35"
+    ],
+    "n:window": [
+      "4",
+      "8",
+      "section*.28"
+    ],
+    "s:basis": [
+      "3",
+      "6",
+      "section.3"
+    ],
+    "s:compact": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "s:con": [
+      "1.1",
+      "2",
+      "subsection.1.1"
+    ],
+    "s:dep": [
+      "5.3",
+      "12",
+      "subsection.5.3"
+    ],
+    "s:explicit": [
+      "3.1",
+      "7",
+      "subsection.3.1"
+    ],
+    "s:finite": [
+      "7",
+      "16",
+      "section.7"
+    ],
+    "s:frac": [
+      "5.2",
+      "10",
+      "subsection.5.2"
+    ],
+    "s:gaps": [
+      "5.1",
+      "9",
+      "subsection.5.1"
+    ],
+    "s:mask": [
+      "4",
+      "8",
+      "section.4"
+    ],
+    "s:open": [
+      "8",
+      "21",
+      "section.8"
+    ],
+    "s:pair": [
+      "6",
+      "12",
+      "section.6"
+    ],
+    "s:pairstab": [
+      "6.1",
+      "13",
+      "subsection.6.1"
+    ],
+    "s:plots": [
+      "7.1",
+      "16",
+      "subsection.7.1"
+    ],
+    "s:random": [
+      "3.2",
+      "7",
+      "subsection.3.2"
+    ],
+    "s:response": [
+      "7.2",
+      "18",
+      "subsection.7.2"
+    ],
+    "s:results": [
+      "1.2",
+      "3",
+      "subsection.1.2"
+    ]
+  },
+  "pdf": "98ea7bbed61c17ba5fd0786c8badbb254ad67e15a87fc25f3028d9a35b12941a",
+  "review": {
+    "items": {
+      "70:A_\\delta^2": {
+        "reason": "square of the operator listed in this row",
+        "row": 43
+      },
+      "70:E'": {
+        "reason": "a second energy above E, used to compare F at two energies",
+        "row": 12
+      },
+      "70:G": {
+        "reason": "the resolvent G^Omega of this row",
+        "row": 49
+      },
+      "70:G^\\Omega_{ii}": {
+        "reason": "diagonal entry of the resolvent listed in this row",
+        "row": 49
+      },
+      "70:G^\\Omega_{ij}": {
+        "reason": "matrix entry of the resolvent listed in this row",
+        "row": 49
+      },
+      "70:I_2": {
+        "reason": "the identity matrix I_N of this row with N equal to two",
+        "row": 8
+      },
+      "70:I_6": {
+        "reason": "the identity matrix I_N of this row with N equal to six",
+        "row": 8
+      },
+      "70:J_{ik}": {
+        "reason": "matrix entry of the hopping operator J",
+        "row": 46
+      },
+      "70:K^{(i)}_j": {
+        "reason": "the listed vector family, indices written in the other order",
+        "row": 61
+      },
+      "70:L^2": {
+        "reason": "the square integrable norm defined by the covariant trace of this row",
+        "row": 6
+      },
+      "70:\\HH_4": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 1
+      },
+      "70:\\HH_8": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 1
+      },
+      "70:\\HH_{14}": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 1
+      },
+      "70:\\Pi_0": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 23
+      },
+      "70:\\Pi_1": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 23
+      },
+      "70:\\Pi_2": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 23
+      },
+      "70:\\Pi_j": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 23
+      },
+      "70:\\R": {
+        "reason": "the real number line, standard notation that needs no table row",
+        "row": 0
+      },
+      "70:\\Theta^2": {
+        "reason": "square of the time reversal map listed in this row",
+        "row": 18
+      },
+      "70:\\Z": {
+        "reason": "the integers, whose square is the lattice listed in this row",
+        "row": 1
+      },
+      "70:\\Z_2": {
+        "reason": "the group of two elements, standard",
+        "row": 0
+      },
+      "70:\\bara": {
+        "reason": "complex conjugate of a matrix entry, a standard bar",
+        "row": 0
+      },
+      "70:\\barb": {
+        "reason": "complex conjugate of a matrix entry, a standard bar",
+        "row": 0
+      },
+      "70:\\barc": {
+        "reason": "complex conjugate of a matrix entry, a standard bar",
+        "row": 0
+      },
+      "70:\\bard": {
+        "reason": "complex conjugate of a matrix entry, a standard bar",
+        "row": 0
+      },
+      "70:\\bark": {
+        "reason": "complex conjugate of the momentum k, a standard bar",
+        "row": 0
+      },
+      "70:\\epsilon_n^2": {
+        "reason": "square of the width listed in this row",
+        "row": 52
+      },
+      "70:\\id_{(-\\infty,E]}": {
+        "reason": "the spectral indicator of this row for the half line up to E",
+        "row": 10
+      },
+      "70:\\id_{(1/2,\\infty)}": {
+        "reason": "the spectral indicator of this row for the half line above one half",
+        "row": 10
+      },
+      "70:\\lambda_i": {
+        "reason": "the random level of the i-th basis vector",
+        "row": 34
+      },
+      "70:\\pi": {
+        "reason": "the circle constant, a standard number",
+        "row": 0
+      },
+      "70:\\pi^2": {
+        "reason": "square of the circle constant, a standard number",
+        "row": 0
+      },
+      "70:\\pi_j": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 57
+      },
+      "70:\\sigma_2": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 8
+      },
+      "70:\\sigma_3": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 8
+      },
+      "70:a_j": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 60
+      },
+      "70:c_1^s": {
+        "reason": "the s-th power of the hopping constant of this row",
+        "row": 48
+      },
+      "70:d_1": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 6
+      },
+      "70:d_2": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 6
+      },
+      "70:e^{-\\ell}": {
+        "reason": "an exponential of the number l listed in this row",
+        "row": 52
+      },
+      "70:e^{-\\nu|x-y|}": {
+        "reason": "an exponential with the decay rate nu of this row",
+        "row": 16
+      },
+      "70:e^{-b_1|i-j|}": {
+        "reason": "an exponential with the hopping decay rate of this row",
+        "row": 48
+      },
+      "70:e^{-b|x-y|}": {
+        "reason": "an exponential with the decay rate b of this row",
+        "row": 13
+      },
+      "70:e^{-m|i-j|}": {
+        "reason": "an exponential with the decay rate m of this row",
+        "row": 50
+      },
+      "70:e_j": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 47
+      },
+      "70:g_0": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 23
+      },
+      "70:g_1": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 23
+      },
+      "70:g_2": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 23
+      },
+      "70:j_1": {
+        "reason": "integer counter labelling a momentum grid point",
+        "row": 0
+      },
+      "70:j_2": {
+        "reason": "integer counter labelling a momentum grid point",
+        "row": 0
+      },
+      "70:k_1": {
+        "reason": "first component of the momentum k",
+        "row": 21
+      },
+      "70:k_2": {
+        "reason": "second component of the momentum k",
+        "row": 21
+      },
+      "70:n_3": {
+        "reason": "third component of the unit vector n",
+        "row": 22
+      },
+      "70:target-row-13@n:func": {
+        "reason": "f is the test function of the class listed in this row",
+        "row": 13
+      },
+      "70:target-row-22@n:pauli": {
+        "reason": "diag is the block diagonal matrix notation listed in this row",
+        "row": 22
+      },
+      "70:target-row-32@n:frame": {
+        "reason": "W plus and minus are the two blocks of the listed matrix symbol",
+        "row": 32
+      },
+      "70:target-row-33@n:levels": {
+        "reason": "W plus and minus are the two blocks of the listed operator",
+        "row": 33
+      },
+      "70:target-row-35@n:levels": {
+        "reason": "v is the vector inside the rank one operator of this row",
+        "row": 35
+      },
+      "70:target-row-47@n:labels": {
+        "reason": "the indices i, j, k and the basis vector e_i are introduced here",
+        "row": 47
+      },
+      "70:target-row-48@n:labels": {
+        "reason": "b_1 is the hopping decay rate and E_T the average over levels",
+        "row": 48
+      },
+      "70:target-row-4@n:space": {
+        "reason": "theta sub z is the random phase listed in this row with omega",
+        "row": 4
+      },
+      "70:target-row-50@n:green": {
+        "reason": "alpha is the number independent of the chosen level in this step",
+        "row": 50
+      },
+      "70:target-row-58@n:selfdual": {
+        "reason": "E and eta are the energy and imaginary part used in this step",
+        "row": 58
+      },
+      "70:target-row-61@n:pairamp": {
+        "reason": "K_j^(i)(E) is the listed family of vectors introduced here",
+        "row": 61
+      },
+      "70:target-row-63@n:mass": {
+        "reason": "Gamma, X and M are the momentum points of the band path named here",
+        "row": 63
+      },
+      "70:target-row-8@n:spin": {
+        "reason": "the Pauli matrices and the two identity matrices are introduced here",
+        "row": 8
+      },
+      "70:w": {
+        "reason": "the second level value of the near pair compared in this step",
+        "row": 52
+      },
+      "70:w_1": {
+        "reason": "a numbered or indexed member of the family listed in this row",
+        "row": 29
+      },
+      "70:x_1": {
+        "reason": "first coordinate of the lattice point x",
+        "row": 2
+      },
+      "70:x_2": {
+        "reason": "second coordinate of the lattice point x",
+        "row": 2
+      },
+      "70:x_j": {
+        "reason": "x_j is the j-th coordinate of the lattice point x",
+        "row": 2
+      }
+    },
+    "source": "ef8e08cf55154088351b323154537467657bddaa4e67feb2a354c95d82a12c9d"
+  },
+  "source": "ef8e08cf55154088351b323154537467657bddaa4e67feb2a354c95d82a12c9d",
+  "version": "1.0"
+}
